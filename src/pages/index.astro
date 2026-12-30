@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import village from '../assets/photos/la-tania-hiver.jpg';
 import Page from '../layouts/Page.astro';
 import Ours from '../assets/logo/ours.svg';
 import Partenaires from '../components/Partenaires.astro';
@@ -10,12 +12,14 @@ import { club, saison } from '../donnees';
   description="Le club de ski alpin de La Tania, à Courchevel. Nous formons de jeunes compétiteurs, de la sortie de l'ESF au haut niveau."
 >
   <section class="ouverture">
+    <Image class="photo" src={village} alt="Le village de La Tania sous la neige" widths={[640, 960, 1285]} sizes="100vw" loading="eager" fetchpriority="high" />
     <div>
       <h1>Club des Sports de La Tania</h1>
       <p>Le club de ski alpin de La Tania, à Courchevel. Nous formons de jeunes compétiteurs, de la sortie de l'ESF au haut niveau.</p>
       <a class="bouton" href="#rejoindre">Rejoindre le club</a>
     </div>
     <Ours class="ours" aria-hidden="true" />
+    <p class="credit">Photo : Office de tourisme de La Tania, retouche Floflo, <a href="https://commons.wikimedia.org/wiki/File:OTTania_winter_(2).JPG">Wikimedia Commons</a></p>
   </section>
 
   <ProchainsEvenements />
@@ -70,19 +74,27 @@ import { club, saison } from '../donnees';
   }
   .bouton:hover { background: #f07b3a; }
 
-  /* Dégradé des tenues : orange en haut, bleu marine en bas. */
+  /* Photo assombrie vers le bleu marine sous le texte, liseré orange des tenues en haut. */
   .ouverture {
+    position: relative;
+    isolation: isolate;
     display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     align-items: end;
     gap: 2rem;
-    min-height: min(42rem, 82vh);
-    background: linear-gradient(to bottom, var(--orange), var(--marine) 55%);
+    min-height: min(46rem, 88vh);
+    padding-bottom: 4rem;
+    border-top: 6px solid var(--orange);
+    background: var(--marine);
     color: var(--blanc);
   }
+  .ouverture :global(.photo) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 60% 45%; }
+  .ouverture::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(22 22 50 / 0.96) 12%, rgb(22 22 50 / 0.72) 48%, rgb(22 22 50 / 0.12) 85%); }
   h1 { margin: 0; font-size: clamp(2.4rem, 7vw, 5rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; }
-  .ouverture p { max-width: 34rem; margin: 1.5rem 0 2rem; font-size: clamp(1.05rem, 2vw, 1.25rem); }
-  .ouverture :global(.ours) { width: 100%; height: auto; max-width: 28rem; justify-self: end; align-self: center; }
+  .ouverture div p { max-width: 34rem; margin: 1.5rem 0 2rem; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+  .ouverture :global(.ours) { width: 100%; height: auto; max-width: 17rem; justify-self: end; }
+  .credit { position: absolute; right: var(--marge); bottom: 0.6rem; margin: 0; font-size: 0.75rem; }
+  .credit a { color: inherit; }
 
   .club, .rejoindre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1.5rem 4rem; }
   .club p, .rejoindre p { margin: 0 0 1.2rem; max-width: 42rem; font-size: 1.1rem; }
@@ -113,8 +125,9 @@ import { club, saison } from '../donnees';
   .partenaires h2 { margin-bottom: 2rem; }
 
   @media (max-width: 48rem) {
-    .ouverture { grid-template-columns: 1fr; min-height: 0; padding-top: 3rem; }
-    .ouverture :global(.ours) { order: -1; justify-self: start; width: 9rem; }
+    .ouverture { grid-template-columns: 1fr; min-height: 38rem; padding-top: 2rem; padding-bottom: 5rem; }
+    .credit { left: var(--marge); }
+    .ouverture :global(.ours) { order: -1; justify-self: start; align-self: start; width: 7rem; }
     .club, .rejoindre { grid-template-columns: 1fr; }
     .rejoindre { padding-right: calc(var(--marge) + 2.5rem); }
     .rejoindre::after { right: 0; width: 1.75rem; background-size: 1.75rem 0.875rem; }
