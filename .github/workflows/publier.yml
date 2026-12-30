@@ -1,10 +1,10 @@
 name: Publier le site
 
-# Publication volontairement manuelle pendant le développement.
-# À la mise en ligne, ajouter :
-#   push:
-#     branches: [main]
+# Chaque modification validée sur main met le site à jour.
+# On peut aussi lancer la publication à la main depuis l'onglet Actions.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
