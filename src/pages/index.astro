@@ -1,24 +1,122 @@
 ---
 import Page from '../layouts/Page.astro';
-import Logo from '../assets/logo/logo-complet.svg';
-import { club } from '../donnees';
+import Ours from '../assets/logo/ours.svg';
+import Partenaires from '../components/Partenaires.astro';
+import ProchainsEvenements from '../components/ProchainsEvenements.astro';
+import { club, saison } from '../donnees';
 ---
-<Page titre={club.nom} description="Le club de ski alpin de La Tania, à Courchevel.">
-  <section>
-    <h1><Logo role="img" aria-label={`${club.nom}, Courchevel`} /></h1>
+<Page
+  titre={`${club.nom}, ski alpin à Courchevel`}
+  description="Le club de ski alpin de La Tania, à Courchevel. Nous formons de jeunes compétiteurs, de la sortie de l'ESF au haut niveau."
+>
+  <section class="ouverture">
+    <div>
+      <h1>Club des Sports de La Tania</h1>
+      <p>Le club de ski alpin de La Tania, à Courchevel. Nous formons de jeunes compétiteurs, de la sortie de l'ESF au haut niveau.</p>
+      <a class="bouton" href="#rejoindre">Rejoindre le club</a>
+    </div>
+    <Ours class="ours" aria-hidden="true" />
+  </section>
+
+  <ProchainsEvenements />
+
+  <section class="club" id="le-club">
+    <h2>Un club à taille humaine</h2>
+    <div>
+      <p>Affilié à la Fédération Française de Ski, le club accompagne une quarantaine de jeunes en ski alpin, au cœur du domaine de Courchevel et de la vallée de Bozel. Il les prépare aux compétitions locales et régionales, aux tests techniques et aux diplômes d'État.</p>
+      <p>Tout au long de l'année, il participe à la vie locale : fête des bûcherons, forum des associations, nettoyage de la montagne et entretien du stade.</p>
+    </div>
+  </section>
+
+  <section class="rejoindre" id="rejoindre">
+    <h2>Le groupe compétition</h2>
+    <div>
+      <p>Le club accueille les jeunes skieurs en fin de parcours ESF, à partir de l'étoile de bronze ou d'or, après des tests d'entrée.</p>
+      <p>L'entrée dans le groupe dépend du niveau technique, de l'assiduité, de la motivation et du comportement.</p>
+      {saison.section_adultes_active && <p>Le club ouvre aussi une section adultes compétition.</p>}
+      {club.mail && (
+        <a class="bouton" href={`mailto:${club.mail}?subject=${encodeURIComponent("Demande d'information : rejoindre le club")}`}>Écrire au club</a>
+      )}
+    </div>
+  </section>
+
+  <section class="reseaux">
+    <h2>La vie du club, au jour le jour</h2>
+    <ul>
+      <li><a href={club.instagram}>Suivre le club sur Instagram</a></li>
+      <li><a href={club.facebook}>Suivre le club sur Facebook</a></li>
+    </ul>
+  </section>
+
+  <section class="partenaires" id="partenaires">
+    <h2>Ils soutiennent le club</h2>
+    <Partenaires />
   </section>
 </Page>
 
 <style>
-  /* Dégradé des tenues du club : orange en haut, bleu marine en bas. */
-  section {
-    flex: 1;
+  section { padding: clamp(3rem, 7vw, 5.5rem) var(--marge); scroll-margin-top: 1rem; }
+  h2 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.4rem); }
+
+  .bouton {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.6rem 1.4rem;
+    background: var(--orange);
+    color: var(--marine);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .bouton:hover { background: #f07b3a; }
+
+  /* Dégradé des tenues : orange en haut, bleu marine en bas. */
+  .ouverture {
     display: grid;
-    place-items: center;
-    padding: 4rem var(--marge);
-    background: linear-gradient(to bottom, var(--orange), var(--marine) 45%);
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 2rem;
+    min-height: min(42rem, 82vh);
+    background: linear-gradient(to bottom, var(--orange), var(--marine) 55%);
     color: var(--blanc);
   }
-  h1 { margin: 0; width: min(24rem, 78vw); }
-  h1 :global(svg) { display: block; width: 100%; height: auto; }
+  h1 { margin: 0; font-size: clamp(2.4rem, 7vw, 5rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; }
+  .ouverture p { max-width: 34rem; margin: 1.5rem 0 2rem; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+  .ouverture :global(.ours) { width: 100%; height: auto; max-width: 28rem; justify-self: end; align-self: center; }
+
+  .club, .rejoindre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1.5rem 4rem; }
+  .club p, .rejoindre p { margin: 0 0 1.2rem; max-width: 42rem; font-size: 1.1rem; }
+  .club p:last-child { margin-bottom: 0; }
+
+  /* Chevrons de la combinaison de course, en bordure de section. */
+  .rejoindre {
+    position: relative;
+    padding-right: calc(var(--marge) + 5rem);
+    background: var(--marine);
+    color: var(--blanc);
+    overflow: hidden;
+  }
+  .rejoindre::after {
+    content: '';
+    position: absolute;
+    inset: 0 var(--marge) 0 auto;
+    width: 3.5rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 28'%3E%3Cpath d='M4 26 28 8l24 18' fill='none' stroke='%23e16825' stroke-width='6'/%3E%3C/svg%3E") repeat-y top / 3.5rem 1.75rem;
+  }
+
+  .reseaux { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; padding-block: clamp(2rem, 5vw, 3rem); background: var(--orange); }
+  .reseaux ul { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+  .reseaux a { display: inline-flex; align-items: center; min-height: 48px; padding: 0.6rem 1.2rem; background: var(--marine); color: var(--blanc); font-weight: 600; text-decoration: none; }
+  .reseaux a:hover { text-decoration: underline; }
+  .reseaux a:focus-visible { outline-color: var(--marine); }
+
+  .partenaires h2 { margin-bottom: 2rem; }
+
+  @media (max-width: 48rem) {
+    .ouverture { grid-template-columns: 1fr; min-height: 0; padding-top: 3rem; }
+    .ouverture :global(.ours) { order: -1; justify-self: start; width: 9rem; }
+    .club, .rejoindre { grid-template-columns: 1fr; }
+    .rejoindre { padding-right: calc(var(--marge) + 2.5rem); }
+    .rejoindre::after { right: 0; width: 1.75rem; background-size: 1.75rem 0.875rem; }
+  }
 </style>

@@ -1,0 +1,43 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { partenairesActifs } from '../donnees';
+
+const logos = import.meta.glob<{ default: ImageMetadata }>('../assets/partenaires/*.{png,jpg,jpeg,webp,svg}', { eager: true });
+const tous = await partenairesActifs();
+const groupes = [
+  { niveau: 'gold', titre: 'Partenaires Gold' },
+  { niveau: 'partenaire', titre: 'Partenaires' },
+  { niveau: 'institutionnel', titre: 'Soutiens institutionnels' },
+]
+  .map((g) => ({ ...g, liste: tous.filter((p) => p.data.niveau === g.niveau) }))
+  .filter((g) => g.liste.length);
+---
+{groupes.map((g) => (
+  <div class="groupe">
+    <h3>{g.titre}</h3>
+    <ul class={g.niveau}>
+      {g.liste.map(({ data }) => {
+        const logo = logos[`../assets/partenaires/${data.logo}`].default;
+        // Même surface visuelle pour tous les logos, larges ou hauts.
+        const hauteur = Math.sqrt(1 / (logo.width / logo.height));
+        const image = <Image src={logo} alt={data.nom} widths={[260, 520]} sizes="260px" style={`--h:${hauteur.toFixed(3)}`} />;
+        const rel = data.niveau === 'institutionnel' ? undefined : 'sponsored';
+        return <li>{data.url ? <a href={data.url} rel={rel}>{image}</a> : image}</li>;
+      })}
+    </ul>
+  </div>
+))}
+
+<style>
+  h3 { margin: 0 0 1rem; font-size: 1rem; font-weight: 600; }
+  .groupe + .groupe { margin-top: 2.5rem; }
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; --surface: 7.2rem; }
+  .gold { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); --surface: 9.5rem; }
+  li { display: grid; min-height: 7.5rem; background: var(--blanc); border: 1px solid #dfe1e8; }
+  .gold li { min-height: 9rem; }
+  li a, li > img { display: grid; place-items: center; }
+  li a { padding: 1rem; }
+  li a:hover { outline: 2px solid var(--marine); }
+  img { width: auto; height: calc(var(--surface) * var(--h)); max-width: 100%; object-fit: contain; }
+</style>
