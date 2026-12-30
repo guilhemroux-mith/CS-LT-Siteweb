@@ -1,0 +1,24 @@
+---
+import { club } from '../donnees';
+
+interface Props {
+  objet: string;
+  bouton?: string;
+}
+const { objet, bouton = 'Écrire au club' } = Astro.props;
+---
+{club.mail ? (
+  <p>
+    <a class="bouton" href={`mailto:${club.mail}?subject=${encodeURIComponent(objet)}`}>{bouton}</a>
+    <span class="adresse">{club.mail}</span>
+  </p>
+) : (
+  <p>Contactez-nous sur <a href={club.instagram}>Instagram</a> ou <a href={club.facebook}>Facebook</a>.</p>
+)}
+
+<style>
+  p { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+  p:not(:has(.bouton)) { display: block; }
+  p > a:not(.bouton) { color: inherit; font-weight: 600; }
+  .adresse { overflow-wrap: anywhere; }
+</style>

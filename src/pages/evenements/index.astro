@@ -1,0 +1,18 @@
+---
+import Page from '../../layouts/Page.astro';
+import Titre from '../../components/Titre.astro';
+import Evenements from '../../components/Evenements.astro';
+import { club } from '../../donnees';
+---
+<Page titre="Événements" description="Les prochains événements du Club des Sports de La Tania.">
+  <Titre titre="Événements" />
+  <Evenements siVide="Aucun événement annoncé pour le moment." />
+  <section class="bloc sombre">
+    <h2>Au jour le jour</h2>
+    <div><p>Courses, résultats et photos sont sur <a href={club.instagram}>Instagram</a> et <a href={club.facebook}>Facebook</a>.</p></div>
+  </section>
+</Page>
+
+<style>
+  .sombre a { color: inherit; }
+</style>

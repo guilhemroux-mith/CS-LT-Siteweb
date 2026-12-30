@@ -4,31 +4,39 @@ import village from '../assets/photos/la-tania-hiver.jpg';
 import Page from '../layouts/Page.astro';
 import Ours from '../assets/logo/ours.svg';
 import Partenaires from '../components/Partenaires.astro';
-import ProchainsEvenements from '../components/ProchainsEvenements.astro';
+import Evenements from '../components/Evenements.astro';
 import { club, saison } from '../donnees';
 ---
 <Page
   titre={`${club.nom}, ski alpin à Courchevel`}
   description="Le club de ski alpin de La Tania, à Courchevel. Nous formons de jeunes compétiteurs, de la sortie de l'ESF au haut niveau."
+  donnees={{
+    '@type': 'SportsClub',
+    name: club.nom,
+    url: Astro.site?.href,
+    address: { '@type': 'PostalAddress', addressLocality: 'Courchevel', postalCode: '73120', addressCountry: 'FR', streetAddress: 'La Tania' },
+    sameAs: [club.instagram, club.facebook],
+  }}
 >
   <section class="ouverture">
     <Image class="photo" src={village} alt="Le village de La Tania sous la neige" widths={[640, 960, 1285]} sizes="100vw" loading="eager" fetchpriority="high" />
     <div>
       <h1>Club des Sports de La Tania</h1>
       <p>Le club de ski alpin de La Tania, à Courchevel. Nous formons de jeunes compétiteurs, de la sortie de l'ESF au haut niveau.</p>
-      <a class="bouton" href="#rejoindre">Rejoindre le club</a>
+      <a class="bouton" href="/rejoindre/">Rejoindre le club</a>
     </div>
     <Ours class="ours" aria-hidden="true" />
     <p class="credit">Photo : Office de tourisme de La Tania, retouche Floflo, <a href="https://commons.wikimedia.org/wiki/File:OTTania_winter_(2).JPG">Wikimedia Commons</a></p>
   </section>
 
-  <ProchainsEvenements />
+  <Evenements titre="Prochains événements" max={3} />
 
   <section class="club" id="le-club">
     <h2>Un club à taille humaine</h2>
     <div>
       <p>Affilié à la Fédération Française de Ski, le club accompagne une quarantaine de jeunes en ski alpin, au cœur du domaine de Courchevel et de la vallée de Bozel. Il les prépare aux compétitions locales et régionales, aux tests techniques et aux diplômes d'État.</p>
       <p>Tout au long de l'année, il participe à la vie locale : fête des bûcherons, forum des associations, nettoyage de la montagne et entretien du stade.</p>
+      <p><a href="/le-club/">Découvrir le club</a></p>
     </div>
   </section>
 
@@ -38,9 +46,7 @@ import { club, saison } from '../donnees';
       <p>Le club accueille les jeunes skieurs en fin de parcours ESF, à partir de l'étoile de bronze ou d'or, après des tests d'entrée.</p>
       <p>L'entrée dans le groupe dépend du niveau technique, de l'assiduité, de la motivation et du comportement.</p>
       {saison.section_adultes_active && <p>Le club ouvre aussi une section adultes compétition.</p>}
-      {club.mail && (
-        <a class="bouton" href={`mailto:${club.mail}?subject=${encodeURIComponent("Demande d'information : rejoindre le club")}`}>Écrire au club</a>
-      )}
+      <p><a class="bouton" href="/rejoindre/">Tests, adhésion, contact</a></p>
     </div>
   </section>
 
@@ -61,18 +67,6 @@ import { club, saison } from '../donnees';
 <style>
   section { padding: clamp(3rem, 7vw, 5.5rem) var(--marge); scroll-margin-top: 1rem; }
   h2 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.4rem); }
-
-  .bouton {
-    display: inline-flex;
-    align-items: center;
-    min-height: 48px;
-    padding: 0.6rem 1.4rem;
-    background: var(--orange);
-    color: var(--marine);
-    font-weight: 700;
-    text-decoration: none;
-  }
-  .bouton:hover { background: #f07b3a; }
 
   /* Photo assombrie vers le bleu marine sous le texte, liseré orange des tenues en haut. */
   .ouverture {

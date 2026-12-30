@@ -45,3 +45,31 @@ a { color: var(--orange-texte); text-underline-offset: 0.2em; }
   overflow: hidden;
   clip-path: inset(50%);
 }
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.6rem 1.4rem;
+  background: var(--orange);
+  color: var(--marine);
+  font-weight: 700;
+  text-decoration: none;
+}
+.bouton:hover { background: #f07b3a; }
+
+/* Section courante des pages : titre à gauche, texte à droite. */
+.bloc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: 1rem 4rem;
+  padding: clamp(2.5rem, 6vw, 4rem) var(--marge);
+}
+.bloc + .bloc { border-top: 1px solid #dfe1e8; }
+.bloc h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 1.9rem); }
+.bloc > div { max-width: 42rem; font-size: 1.1rem; }
+.bloc > div > :first-child { margin-top: 0; }
+.bloc > div > :last-child { margin-bottom: 0; }
+.bloc li + li { margin-top: 0.4rem; }
+.bloc.sombre { border: 0; background: var(--marine); color: var(--blanc); }
+@media (max-width: 48rem) { .bloc { grid-template-columns: 1fr; } }

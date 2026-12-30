@@ -1,0 +1,22 @@
+---
+interface Props {
+  titre: string;
+  intro?: string;
+}
+const { titre, intro } = Astro.props;
+---
+<div class="titre">
+  <h1>{titre}</h1>
+  {intro && <p>{intro}</p>}
+</div>
+
+<style>
+  /* Dégradé des tenues : orange en haut, bleu marine en bas. */
+  .titre {
+    padding: clamp(5rem, 12vw, 9rem) var(--marge) clamp(2rem, 5vw, 3.5rem);
+    background: linear-gradient(to bottom, var(--orange), var(--marine) 45%);
+    color: var(--blanc);
+  }
+  h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+  p { max-width: 42rem; margin: 1rem 0 0; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+</style>

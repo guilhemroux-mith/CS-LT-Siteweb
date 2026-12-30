@@ -1,0 +1,59 @@
+---
+import { evenementsPublies } from '../donnees';
+import { periode } from '../dates';
+
+interface Props {
+  /** Nombre d'événements affichés au maximum. */
+  max?: number;
+  /** Texte affiché quand il n'y a rien à venir. Sans texte, le bloc disparaît. */
+  siVide?: string;
+  titre?: string;
+}
+const { max = 999, siVide, titre } = Astro.props;
+const evenements = await evenementsPublies();
+---
+{(evenements.length > 0 || siVide) && (
+  <section data-evenements={max} data-garder={siVide ? '' : undefined}>
+    {titre && <h2>{titre}</h2>}
+    <ul>
+      {evenements.map(({ id, data: e }) => (
+        <li data-fin={e.date_fin ?? e.date_debut}>
+          <p class="date">{periode(e.date_debut, e.date_fin)}{e.horaire && `, ${e.horaire}`}</p>
+          <h3><a href={`/evenements/${id}/`}>{e.titre}</a></h3>
+          <p>{e.resume}</p>
+          {e.lieu && <p>{e.lieu}</p>}
+        </li>
+      ))}
+    </ul>
+    {siVide && <p data-vide hidden={evenements.length > 0}>{siVide}</p>}
+  </section>
+)}
+
+<script>
+  // Masque les événements passés, sans nouvelle publication du site.
+  const aujourdhui = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
+  document.querySelectorAll<HTMLElement>('[data-evenements]').forEach((bloc) => {
+    let visibles = 0;
+    bloc.querySelectorAll<HTMLElement>('[data-fin]').forEach((li) => {
+      li.hidden = li.dataset.fin! < aujourdhui || visibles >= Number(bloc.dataset.evenements);
+      if (!li.hidden) visibles++;
+    });
+    const vide = bloc.querySelector<HTMLElement>('[data-vide]');
+    if (vide) vide.hidden = visibles > 0;
+    if (!('garder' in bloc.dataset)) bloc.hidden = visibles === 0;
+  });
+</script>
+
+<style>
+  section { padding: clamp(3rem, 7vw, 5rem) var(--marge); }
+  [hidden] { display: none !important; }
+  h2 { margin: 0 0 1.5rem; font-size: clamp(1.6rem, 4vw, 2.2rem); }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 2rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+  ul:empty { display: none; }
+  li { padding-top: 1rem; border-top: 4px solid var(--orange); }
+  li p { margin: 0.4rem 0 0; }
+  li .date { margin: 0; font-weight: 600; color: var(--orange-texte); }
+  h3 { margin: 0.3rem 0 0; font-size: 1.25rem; }
+  h3 a { color: inherit; }
+  [data-vide] { margin: 0; font-size: 1.1rem; }
+</style>

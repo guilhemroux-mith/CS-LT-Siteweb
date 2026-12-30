@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import village from '../assets/photos/la-tania-hiver.jpg';
 import EnTete from '../components/EnTete.astro';
 import PiedDePage from '../components/PiedDePage.astro';
 import { club } from '../donnees';
@@ -7,19 +10,36 @@ import { club } from '../donnees';
 interface Props {
   titre: string;
   description: string;
+  /** Image reprise lors des partages. */
+  image?: ImageMetadata;
+  /** Données structurées pour les moteurs de recherche. */
+  donnees?: Record<string, unknown>;
 }
-const { titre, description } = Astro.props;
+const { titre, description, image = village, donnees } = Astro.props;
+const titreComplet = titre.includes('La Tania') ? titre : `${titre} | ${club.nom}`;
+const partage = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const adresse = new URL(Astro.url.pathname, Astro.site).href;
 ---
 <!doctype html>
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{titre}</title>
+    <title>{titreComplet}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={adresse} />
     <meta name="theme-color" content="#161632" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={club.nom} />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={adresse} />
+    <meta property="og:image" content={new URL(partage.src, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
     {!club.indexation && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {donnees && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...donnees }).replace(/</g, '\\u003c')} />}
   </head>
   <body>
     <a class="evitement" href="#contenu">Aller au contenu</a>

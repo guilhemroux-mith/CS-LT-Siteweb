@@ -1,0 +1,42 @@
+---
+import Page from '../../layouts/Page.astro';
+import Titre from '../../components/Titre.astro';
+import { club } from '../../donnees';
+---
+<Page titre="Mentions légales" description="Éditeur, hébergeur, données personnelles et crédits du site.">
+  <Titre titre="Mentions légales" />
+
+  <section class="bloc">
+    <h2>Éditeur</h2>
+    <div>
+      <p>{club.nom}, association régie par la loi du 1er juillet 1901<br />{club.adresse}</p>
+      <p>SIRET : {club.siret}<br />RNA : {club.rna}</p>
+      {club.mail && <p>Contact : <a href={`mailto:${club.mail}`}>{club.mail}</a></p>}
+      <p>Directeur de la publication : {club.directeur_publication}</p>
+    </div>
+  </section>
+
+  <section class="bloc">
+    <h2>Hébergeur</h2>
+    <div>
+      <p>GitHub, Inc.<br />88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br />Téléphone : +1 877 448 4820<br /><a href="https://support.github.com">support.github.com</a></p>
+    </div>
+  </section>
+
+  <section class="bloc">
+    <h2>Données personnelles</h2>
+    <div>
+      <p>Ce site ne dépose aucun cookie et ne mesure pas votre navigation.</p>
+      <p>Quand vous visitez le site, l'hébergeur GitHub enregistre votre adresse IP pour des raisons de sécurité. Voir sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité</a>.</p>
+      <p>Si vous nous écrivez, nous utilisons votre message et vos coordonnées uniquement pour vous répondre. Vous pouvez demander à les consulter, les corriger ou les supprimer en contactant le club. Vous pouvez aussi saisir la <a href="https://www.cnil.fr">CNIL</a>.</p>
+    </div>
+  </section>
+
+  <section class="bloc">
+    <h2>Crédits</h2>
+    <div>
+      <p>Photo du village : Office de tourisme de La Tania, retouche Floflo, <a href="https://commons.wikimedia.org/wiki/File:OTTania_winter_(2).JPG">Wikimedia Commons</a>.</p>
+      <p>Les logos des partenaires appartiennent à leurs propriétaires.</p>
+    </div>
+  </section>
+</Page>

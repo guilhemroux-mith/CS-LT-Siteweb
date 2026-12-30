@@ -1,0 +1,48 @@
+---
+import Page from '../../layouts/Page.astro';
+import Titre from '../../components/Titre.astro';
+import { saison } from '../../donnees';
+---
+<Page titre="Le club" description="Un club de ski alpin affilié à la Fédération Française de Ski, au cœur du domaine de Courchevel et de la vallée de Bozel.">
+  <Titre titre="Le club" intro="Un club de ski alpin affilié à la Fédération Française de Ski, au cœur du domaine de Courchevel et de la vallée de Bozel." />
+
+  <section class="bloc">
+    <h2>Former de jeunes compétiteurs</h2>
+    <div>
+      <p>Le Club des Sports de La Tania accompagne une quarantaine de jeunes en ski alpin, de la fin du parcours ESF jusqu'au haut niveau.</p>
+      <p>Il les prépare aux compétitions locales et régionales, aux tests techniques et aux diplômes d'État.</p>
+    </div>
+  </section>
+
+  <section class="bloc">
+    <h2>Un club familial</h2>
+    <div>
+      <p>Nous tenons à rester un club à taille humaine, convivial et proche des familles.</p>
+      <p>Le respect des personnes et des règles de sécurité vaut pour tous : athlètes, parents, entraîneurs et bénévoles. Le club applique une tolérance zéro face aux violences et au harcèlement.</p>
+    </div>
+  </section>
+
+  {saison.entraineurs.length > 0 && (
+    <section class="bloc">
+      <h2>Les entraîneurs</h2>
+      <div>
+        <ul>{saison.entraineurs.map((e) => <li><strong>{e.prenom}</strong>, {e.role}</li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  <section class="bloc">
+    <h2>La vie locale</h2>
+    <div>
+      <p>Tout au long de l'année, le club participe à la vie de la commune : fête des bûcherons, forum des associations, nettoyage de la montagne et entretien du stade.</p>
+    </div>
+  </section>
+
+  <section class="bloc sombre">
+    <h2>Envie de nous rejoindre ?</h2>
+    <div>
+      <p>Niveau attendu, tests d'entrée, vie du groupe : tout est expliqué sur une page.</p>
+      <p><a class="bouton" href="/rejoindre/">Rejoindre le club</a></p>
+    </div>
+  </section>
+</Page>

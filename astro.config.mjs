@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
 // Sortie 100 % statique (réglage par défaut d'Astro).
 export default defineConfig({
@@ -6,4 +7,5 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   devToolbar: { enabled: false },
+  integrations: [sitemap()],
 });

@@ -1,44 +1,40 @@
 ---
 import Ours from '../assets/logo/ours.svg';
-import { club } from '../donnees';
 
-// Les liens mèneront aux pages complètes quand elles existeront.
 const menu = [
-  { nom: 'Le club', lien: '/#le-club' },
-  { nom: 'Partenaires', lien: '/#partenaires' },
+  { nom: 'Le club', lien: '/le-club/' },
+  { nom: 'Événements', lien: '/evenements/' },
+  { nom: 'Partenaires', lien: '/partenaires/' },
+  { nom: 'Rejoindre', lien: '/rejoindre/', accent: true },
 ];
+const ici = Astro.url.pathname;
 ---
 <header>
-  <a class="logo" href="/" aria-label={`${club.nom}, accueil`}>
+  <a class="logo" href="/" aria-label="CS La Tania, accueil">
     <Ours width="44" height="38" aria-hidden="true" />
     <span>CS La Tania</span>
   </a>
   <nav aria-label="Menu principal">
     <ul>
-      {menu.map((m) => <li><a href={m.lien}>{m.nom}</a></li>)}
-      <li><a class="accent" href="/#rejoindre">Rejoindre</a></li>
+      {menu.map((m) => (
+        <li>
+          <a href={m.lien} class:list={{ accent: m.accent }} aria-current={ici === m.lien ? 'page' : ici.startsWith(m.lien) ? 'true' : undefined}>{m.nom}</a>
+        </li>
+      ))}
     </ul>
   </nav>
 </header>
 
 <style>
-  header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0 1.5rem;
-    padding: 0.6rem var(--marge);
-    background: var(--marine);
-  }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding: 0.6rem var(--marge); background: var(--marine); }
   a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blanc); text-decoration: none; font-weight: 600; }
-  a:hover { text-decoration: underline; }
+  a:hover, a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
   .logo { gap: 0.75rem; font-weight: 700; }
-  ul { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2rem); margin: 0; padding: 0; list-style: none; }
+  ul { display: flex; align-items: center; gap: clamp(0.75rem, 3vw, 2rem); margin: 0; padding: 0; list-style: none; }
   .accent { color: #ff9a5c; }
-  @media (max-width: 30rem) {
+  @media (max-width: 40rem) {
     header { padding-block: 0.6rem 0.2rem; }
     nav { width: 100%; }
-    ul { justify-content: space-between; font-size: 0.95rem; }
+    ul { justify-content: space-between; gap: 0.5rem; font-size: clamp(0.78rem, 3.7vw, 0.95rem); }
   }
 </style>

@@ -1,0 +1,70 @@
+---
+import Page from '../../layouts/Page.astro';
+import Titre from '../../components/Titre.astro';
+import Contact from '../../components/Contact.astro';
+import { saison } from '../../donnees';
+import { dateLongue } from '../../dates';
+---
+<Page titre="Rejoindre le club" description="Niveau attendu, tests d'entrée, adhésion et vie du groupe compétition du Club des Sports de La Tania.">
+  <Titre titre="Rejoindre le club" intro="Le club accueille les jeunes skieurs en fin de parcours ESF, à partir de l'étoile de bronze ou d'or." />
+
+  <section class="bloc">
+    <h2>Le groupe compétition</h2>
+    <div>
+      <p>L'entrée dans le groupe dépend :</p>
+      <ul>
+        <li>du niveau technique et des qualités physiques</li>
+        <li>de l'assiduité et de la motivation</li>
+        <li>du comportement : respect, sécurité, engagement</li>
+      </ul>
+      <p>Les protections exigées par la Fédération Française de Ski sont obligatoires à l'entraînement comme en compétition.</p>
+    </div>
+  </section>
+
+  {saison.section_adultes_active && (
+    <section class="bloc">
+      <h2>La section adultes compétition</h2>
+      <div><p>Le club ouvre une section adultes orientée compétition. Écrivez-nous pour en savoir plus.</p></div>
+    </section>
+  )}
+
+  <section class="bloc">
+    <h2>Les tests d'entrée</h2>
+    <div>
+      {saison.tests_date ? (
+        <p><strong>Prochains tests : {dateLongue(saison.tests_date)}{saison.tests_lieu && `, ${saison.tests_lieu}`}.</strong></p>
+      ) : (
+        <p>Contactez-nous pour connaître la date des prochains tests.</p>
+      )}
+      <p>Les entraîneurs évaluent le niveau de chaque skieur pour garantir sa sécurité et l'équilibre du groupe.</p>
+    </div>
+  </section>
+
+  <section class="bloc">
+    <h2>L'adhésion</h2>
+    <div>
+      <p>L'adhésion est annuelle. Elle comprend :</p>
+      <ul>
+        <li>la cotisation au club</li>
+        <li>la licence de la Fédération Française de Ski</li>
+        <li>la participation aux frais d'entraînement et de compétition</li>
+      </ul>
+      <p>Les stages peuvent être facturés à part. Écrivez-nous pour connaître les tarifs.</p>
+    </div>
+  </section>
+
+  <section class="bloc">
+    <h2>La place des familles</h2>
+    <div>
+      <p>Le club vit grâce à ses bénévoles. Chaque famille participe à l'entretien du stade, à l'organisation des courses ou aux déplacements.</p>
+    </div>
+  </section>
+
+  <section class="bloc sombre">
+    <h2>Parlons-en</h2>
+    <div>
+      <p>Une question sur le niveau, les tests ou les tarifs ?</p>
+      <Contact objet="Demande d'information : rejoindre le club" />
+    </div>
+  </section>
+</Page>

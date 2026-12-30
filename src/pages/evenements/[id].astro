@@ -1,0 +1,56 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Titre from '../../components/Titre.astro';
+import { club, evenementsPublies } from '../../donnees';
+import { periode } from '../../dates';
+
+export async function getStaticPaths() {
+  return (await evenementsPublies()).map((evenement) => ({ params: { id: evenement.id }, props: { evenement } }));
+}
+const { evenement } = Astro.props;
+const e = evenement.data;
+const { Content } = await render(evenement);
+
+const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/evenements/*.{png,jpg,jpeg,webp}', { eager: true });
+const image = e.image ? images[`../../assets/evenements/${e.image}`]?.default : undefined;
+---
+<Page
+  titre={e.titre}
+  description={e.resume}
+  image={image}
+  donnees={{
+    '@type': 'Event',
+    name: e.titre,
+    description: e.resume,
+    startDate: e.date_debut,
+    endDate: e.date_fin ?? e.date_debut,
+    location: { '@type': 'Place', name: e.lieu ?? 'La Tania', address: 'La Tania, 73120 Courchevel, France' },
+    organizer: { '@type': 'SportsClub', name: club.nom, url: Astro.site?.href },
+  }}
+>
+  <Titre titre={e.titre} intro={e.resume} />
+  <article data-fin={e.date_fin ?? e.date_debut}>
+    <p class="termine" hidden>Événement terminé</p>
+    <p class="infos"><strong>{periode(e.date_debut, e.date_fin)}{e.horaire && `, ${e.horaire}`}</strong>{e.lieu && <><br />{e.lieu}</>}</p>
+    {image && <Image src={image} alt={e.image_alt ?? ''} widths={[640, 1000]} sizes="(max-width: 48rem) 100vw, 46rem" />}
+    <Content />
+    {e.lien && <p><a href={e.lien}>En savoir plus sur cet événement</a></p>}
+    <p><a href="/evenements/">Tous les événements</a></p>
+  </article>
+</Page>
+
+<script>
+  const article = document.querySelector<HTMLElement>('article[data-fin]')!;
+  const aujourdhui = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
+  if (article.dataset.fin! < aujourdhui) article.querySelector<HTMLElement>('.termine')!.hidden = false;
+</script>
+
+<style>
+  article { max-width: calc(46rem + 2 * var(--marge)); padding: clamp(2.5rem, 6vw, 4rem) var(--marge); font-size: 1.1rem; }
+  article :global(img) { max-width: 100%; height: auto; }
+  .infos { margin-top: 0; }
+  .termine { margin: 0 0 1.5rem; padding: 0.75rem 1rem; background: var(--gris); font-weight: 600; }
+</style>
