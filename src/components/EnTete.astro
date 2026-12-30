@@ -1,0 +1,23 @@
+---
+import Ours from '../assets/logo/ours.svg';
+import { club } from '../club';
+---
+<header>
+  <a href="/" aria-label={`${club.nom}, accueil`}>
+    <Ours width="44" height="38" aria-hidden="true" />
+    <span>CS La Tania</span>
+  </a>
+</header>
+
+<style>
+  header { background: var(--marine); padding: 0.75rem var(--marge); }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 44px;
+    color: var(--blanc);
+    font-weight: 700;
+    text-decoration: none;
+  }
+</style>

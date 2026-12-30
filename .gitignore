@@ -1,0 +1,18 @@
+# Dépendances et fichiers générés
+node_modules/
+dist/
+.astro/
+
+# Documents internes du club : ne jamais les publier
+docs/
+interne/
+*.xlsx
+*.docx
+*.csv
+*.pdf
+
+# Secrets et fichiers locaux
+.env
+.env.*
+.claude/settings.local.json
+.DS_Store

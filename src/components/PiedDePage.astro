@@ -1,0 +1,25 @@
+---
+import { club } from '../club';
+---
+<footer>
+  <p>{club.nom}<br />{club.ville}</p>
+  <ul>
+    <li><a href={club.instagram}>Instagram</a></li>
+    <li><a href={club.facebook}>Facebook</a></li>
+  </ul>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding: 2rem var(--marge);
+    background: var(--gris);
+    font-size: 0.95rem;
+  }
+  p { margin: 0; }
+  ul { display: flex; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+  li a { display: inline-block; padding-block: 0.6rem; font-weight: 600; }
+</style>

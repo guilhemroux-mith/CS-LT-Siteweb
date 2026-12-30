@@ -1,0 +1,24 @@
+---
+import Page from '../layouts/Page.astro';
+import Logo from '../assets/logo/logo-complet.svg';
+import { club } from '../club';
+---
+<Page titre={club.nom} description="Le club de ski alpin de La Tania, à Courchevel.">
+  <section>
+    <h1><Logo role="img" aria-label={`${club.nom}, Courchevel`} /></h1>
+  </section>
+</Page>
+
+<style>
+  /* Dégradé des tenues du club : orange en haut, bleu marine en bas. */
+  section {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 4rem var(--marge);
+    background: linear-gradient(to bottom, var(--orange), var(--marine) 45%);
+    color: var(--blanc);
+  }
+  h1 { margin: 0; width: min(24rem, 78vw); }
+  h1 :global(svg) { display: block; width: 100%; height: auto; }
+</style>
