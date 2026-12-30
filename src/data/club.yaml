@@ -1,0 +1,22 @@
+# Informations du club, reprises sur toutes les pages.
+# Écrire « oui » ou « non » pour les réglages.
+
+nom: Club des Sports de La Tania
+adresse: La Tania, 73120 Courchevel
+
+# Adresse mail affichée sur le site. À compléter avant la mise en ligne.
+mail:
+
+instagram: https://www.instagram.com/clubdessportslataniaofficiel/
+facebook: https://www.facebook.com/ClubdesSportsdeLaTania/
+
+# Mentions légales. À confirmer avant la mise en ligne.
+siret: "431 041 532 00018"
+rna: W731000363
+directeur_publication: Guilhem Roux, président
+
+# Texte sur la réduction d'impôt : « oui » seulement quand le club y a droit.
+mecenat_actif: non
+
+# Référencement par les moteurs de recherche : « oui » seulement à la mise en ligne.
+indexation: non

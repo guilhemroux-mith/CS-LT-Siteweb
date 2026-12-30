@@ -1,0 +1,18 @@
+# Informations à revoir au début de chaque saison.
+
+nom: 2026-2027
+
+# Tests d'entrée. Laisser vide si la date n'est pas fixée :
+# le site affichera « Contactez-nous ».
+# Exemple : tests_date: 2027-04-05
+tests_date:
+tests_lieu:
+
+# Entraîneurs, avec leur accord. Exemple :
+# entraineurs:
+#   - prenom: Camille
+#     role: Entraîneur principal
+entraineurs: []
+
+# Section adultes compétition : « oui » quand le bureau a donné son accord.
+section_adultes_active: non

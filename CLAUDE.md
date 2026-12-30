@@ -6,4 +6,4 @@
 - N'inventer aucun contenu. Si une information manque, poser la question.
 - Couleurs : variables de `src/styles/global.css`. Pas de petit texte en `--orange` sur fond clair, utiliser `--orange-texte`. Texte marine sur les boutons orange.
 - Vérifier `npm run build` avant chaque commit.
-- `indexation` reste à `false` dans `src/club.ts` jusqu'à la mise en ligne.
+- `indexation` reste à `non` dans `src/data/club.yaml` jusqu'à la mise en ligne.

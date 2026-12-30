@@ -1,0 +1,58 @@
+# Partenaires du club.
+#
+# id      : identifiant court, sans espace ni accent
+# niveau  : gold, partenaire ou institutionnel
+# logo    : nom du fichier placé dans src/assets/partenaires
+# url     : site du partenaire (facultatif)
+# ordre   : position dans son niveau (facultatif)
+# actif   : « non » retire le partenaire du site sans effacer sa fiche
+
+- id: banque-populaire
+  nom: Banque Populaire Auvergne Rhône Alpes
+  niveau: gold
+  logo: banque-populaire-aura.png
+  url:
+  ordre: 1
+  actif: oui
+
+- id: groupama
+  nom: Groupama
+  niveau: gold
+  logo: groupama.png
+  url:
+  ordre: 2
+  actif: oui
+
+- id: labo-3d
+  nom: Labo 3D
+  niveau: partenaire
+  logo: labo-3d.png
+  url:
+  ordre: 1
+  actif: oui
+
+- id: g-taxi
+  nom: G Taxi
+  niveau: partenaire
+  logo: g-taxi.png
+  url:
+  ordre: 2
+  actif: oui
+
+# Logo à recevoir, puis passer « actif » à oui.
+- id: pleisure-transfers
+  nom: Pleisure Transfers
+  niveau: partenaire
+  logo:
+  url:
+  ordre: 3
+  actif: non
+
+# Logo à recevoir, puis passer « actif » à oui.
+- id: le-bouc-blanc
+  nom: Le Bouc Blanc
+  niveau: partenaire
+  logo:
+  url:
+  ordre: 4
+  actif: non
