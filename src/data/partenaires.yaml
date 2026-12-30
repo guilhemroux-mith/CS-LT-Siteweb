@@ -11,7 +11,7 @@
   nom: Banque Populaire Auvergne Rhône Alpes
   niveau: gold
   logo: banque-populaire-aura.png
-  url:
+  url: https://www.banquepopulaire.fr/bpaura/
   ordre: 1
   actif: oui
 
@@ -19,7 +19,7 @@
   nom: Groupama
   niveau: gold
   logo: groupama.png
-  url:
+  url: https://agences.groupama.fr/assurances/agence-groupama-bozel
   ordre: 2
   actif: oui
 
@@ -27,7 +27,7 @@
   nom: Labo 3D
   niveau: partenaire
   logo: labo-3d.png
-  url:
+  url: https://www.facebook.com/p/Laboratoire-Drome-Dental-100077565506630/
   ordre: 1
   actif: oui
 
@@ -35,24 +35,22 @@
   nom: G Taxi
   niveau: partenaire
   logo: g-taxi.png
-  url:
+  url: https://gtaxi-meribel.fr/
   ordre: 2
   actif: oui
 
-# Logo à recevoir, puis passer « actif » à oui.
 - id: pleisure-transfers
   nom: Pleisure Transfers
   niveau: partenaire
-  logo:
-  url:
+  logo: pleisure-transfers.png
+  url: https://www.pleisure-transfers.com/
   ordre: 3
-  actif: non
+  actif: oui
 
-# Logo à recevoir, puis passer « actif » à oui.
 - id: le-bouc-blanc
   nom: Le Bouc Blanc
   niveau: partenaire
-  logo:
-  url:
+  logo: le-bouc-blanc.png
+  url: https://www.leboucblanc.fr/
   ordre: 4
-  actif: non
+  actif: oui
