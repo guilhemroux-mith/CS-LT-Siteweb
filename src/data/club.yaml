@@ -19,4 +19,4 @@ directeur_publication: Guilhem Roux, président
 mecenat_actif: non
 
 # Référencement par les moteurs de recherche : « oui » seulement à la mise en ligne.
-indexation: non
+indexation: oui
