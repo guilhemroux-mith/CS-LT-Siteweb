@@ -1,0 +1,17 @@
+{
+  "id": "/planning/",
+  "name": "Planning CS La Tania",
+  "short_name": "CS La Tania",
+  "description": "Programme des vacances et compétitions du Club des Sports de La Tania.",
+  "lang": "fr",
+  "start_url": "/planning/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#161632",
+  "theme_color": "#161632",
+  "icons": [
+    { "src": "/planning/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/planning/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/planning/icone-masque-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

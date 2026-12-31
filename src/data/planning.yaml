@@ -1,0 +1,33 @@
+# Programme des vacances, affiché sur la page Planning (l'app des adhérents).
+#
+# Une lettre par jour, séparées par des espaces, dans l'ordre des jours :
+#   S   : entraînement ski
+#   R   : repos
+#   C   : course
+#   C/R : course ou repos
+#
+# message : information de dernière minute affichée en haut du programme.
+#           Laisser vide s'il n'y en a pas.
+# Pour les vacances suivantes, copier tout le bloc à la suite et changer les dates.
+
+- titre: Vacances de Noël
+  debut: 2026-12-19
+  fin: 2027-01-03
+  message:
+  groupes:
+    #              S19 D20 L21 M22 M23 J24 V25 S26 D27 L28 M29 M30 J31 V1  S2  D3
+    U18/U21:
+      matin:      "S   S   R   S   S   S   R   S   R   S   R   S   R   R   C   R"
+      apres_midi: "R   S   R   R   S   S   R   S   R   S   R   S   R   R   C   R"
+    U16:
+      matin:      "S   S   R   S   S   S   R   S   R   S   R   C   R   R   C   C/R"
+      apres_midi: "R   S   R   R   S   S   R   S   R   S   R   C   R   R   C   C/R"
+    U14:
+      matin:      "S   S   S   S   R   S   R   S   R   S   R   S   R   R   C   C"
+      apres_midi: "R   S   S   R   R   S   R   S   R   S   R   S   R   R   C   C"
+    U12:
+      matin:      "R   R   S   S   S   S   R   R   S   R   S   R   S   R   S   R"
+      apres_midi: "S   R   S   R   S   S   R   R   S   R   S   R   S   R   R   S"
+    U8/U10:
+      matin:      "R   S   S   R   S   R   R   R   S   R   S   R   S   R   R   S"
+      apres_midi: "S   S   S   R   S   R   R   R   S   R   S   R   S   R   S   R"

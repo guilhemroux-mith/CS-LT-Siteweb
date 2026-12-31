@@ -23,18 +23,21 @@ const ici = Astro.url.pathname;
       ))}
     </ul>
   </nav>
+  <a class="planning" href="/planning/" aria-current={ici === '/planning/' ? 'page' : undefined}>Planning</a>
 </header>
 
 <style>
   header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding: 0.6rem var(--marge); background: var(--marine); }
   a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blanc); text-decoration: none; font-weight: 600; }
   a:hover, a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
+  nav { margin-left: auto; }
+  .planning { padding: 0 1rem; border: 2px solid var(--orange); }
   .logo { gap: 0.75rem; font-weight: 700; }
   ul { display: flex; align-items: center; gap: clamp(0.75rem, 3vw, 2rem); margin: 0; padding: 0; list-style: none; }
   .accent { color: #ff9a5c; }
   @media (max-width: 40rem) {
     header { padding-block: 0.6rem 0.2rem; }
-    nav { width: 100%; }
+    nav { order: 1; width: 100%; }
     ul { justify-content: space-between; gap: 0.5rem; font-size: clamp(0.78rem, 3.7vw, 0.95rem); }
   }
 </style>

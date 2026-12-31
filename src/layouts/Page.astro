@@ -39,6 +39,7 @@ const adresse = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
     {!club.indexation && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <slot name="tete" />
     {donnees && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...donnees }).replace(/</g, '\\u003c')} />}
   </head>
   <body>

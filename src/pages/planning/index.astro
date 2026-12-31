@@ -1,0 +1,301 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { groupes, joursEntre } from '../../planning';
+import { saison } from '../../donnees';
+import { periode } from '../../dates';
+
+const programmes = (await getCollection('planning')).map((p) => p.data).sort((a, b) => a.debut.localeCompare(b.debut));
+const courses = (await getCollection('competitions')).map((c) => c.data).sort((a, b) => a.date_debut.localeCompare(b.date_debut));
+
+const format = (o: Intl.DateTimeFormatOptions) => {
+  const f = new Intl.DateTimeFormat('fr-FR', { ...o, timeZone: 'UTC' });
+  return (jour: string) => f.format(new Date(`${jour}T00:00:00Z`));
+};
+const semaine = format({ weekday: 'short' });
+const complet = format({ weekday: 'long', day: 'numeric', month: 'long' });
+const mois = format({ month: 'long', year: 'numeric' });
+const moisCourt = format({ month: 'short' });
+const numero = (jour: string) => Number(jour.slice(8));
+
+const libelle = { S: 'Ski', R: 'Repos', C: 'Course', 'C/R': 'Course ou repos' };
+const classe = { S: 'ski', R: 'repos', C: 'course', 'C/R': 'incertain' };
+const journee = { ...libelle, S: 'Ski toute la journée' };
+
+const listeMois = [...new Set(courses.map((c) => c.date_debut.slice(0, 7)))];
+---
+<Page titre="Planning" description="Programme des vacances et compétitions du Club des Sports de La Tania, groupe par groupe.">
+  <Fragment slot="tete">
+    <link rel="manifest" href="/planning/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/planning/icone-180.png" />
+    <meta name="apple-mobile-web-app-title" content="CS La Tania" />
+  </Fragment>
+
+  <div class="haut">
+    <h1>Planning</h1>
+    <fieldset>
+      <legend>Groupe</legend>
+      <div class="groupes">
+        {[...groupes, 'Tous'].map((g) => (
+          <label><input type="radio" name="groupe" value={g} checked={g === 'Tous'} /><span>{g}</span></label>
+        ))}
+      </div>
+    </fieldset>
+  </div>
+
+  <p class="hors-ligne" id="hors-ligne" role="status" hidden>Hors connexion : voici la dernière version enregistrée sur votre appareil.</p>
+
+  {programmes.map((p) => {
+    const jours = joursEntre(p.debut, p.fin);
+    return (
+      <section class="programme" data-fin={p.fin}>
+        <h2>{p.titre}</h2>
+        <p class="dates">{periode(p.debut, p.fin)}</p>
+        {p.message && <p class="message">{p.message}</p>}
+
+        {groupes.map((g) => {
+          const prog = p.groupes[g];
+          return (
+            <div data-vue={g} hidden>
+              {prog ? (
+                <table class="jours">
+                  <caption class="invisible">{p.titre}, groupe {g}</caption>
+                  <thead><tr><th scope="col"><span class="invisible">Jour</span></th><th scope="col">Matin</th><th scope="col">Après-midi</th></tr></thead>
+                  <tbody>
+                    {jours.map((j, i) => {
+                      const m = prog.matin[i];
+                      const a = prog.apres_midi[i];
+                      return (
+                        <tr data-jour={j}>
+                          <th scope="row" aria-label={complet(j)}><span>{semaine(j)}</span> <b>{numero(j)}</b> <span>{moisCourt(j)}</span></th>
+                          {m === a
+                            ? <td colspan="2" class={classe[m]}>{journee[m]}</td>
+                            : <><td class={classe[m]}>{libelle[m]}</td><td class={classe[a]}>{libelle[a]}</td></>}
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              ) : <p>Pas de programme pour ce groupe.</p>}
+            </div>
+          );
+        })}
+
+        <div data-vue="Tous">
+          <p class="legende">
+            <span><i class="ski">S</i> Ski</span><span><i class="repos">R</i> Repos</span><span><i class="course">C</i> Course</span><span><i class="incertain">C/R</i> Course ou repos</span>
+          </p>
+          <p class="aide">Dans chaque case : matin en haut, après-midi en bas.</p>
+          <table class="tous">
+            <caption class="invisible">{p.titre}, tous les groupes</caption>
+            <thead><tr><th scope="col"><span class="invisible">Jour</span></th>{groupes.map((g) => <th scope="col">{g}</th>)}</tr></thead>
+            <tbody>
+              {jours.map((j, i) => (
+                <tr data-jour={j}>
+                  <th scope="row" aria-label={complet(j)}><span>{semaine(j)}</span> <b>{numero(j)}</b></th>
+                  {groupes.map((g) => {
+                    const prog = p.groupes[g];
+                    return (
+                      <td>
+                        {prog && [prog.matin[i], prog.apres_midi[i]].map((c, k) => (
+                          <span class={classe[c]}><span aria-hidden="true">{c}</span><span class="invisible">{k ? 'Après-midi' : 'Matin'} : {libelle[c]}. </span></span>
+                        ))}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <button type="button" class="passes" aria-expanded="false" hidden>Voir les jours passés</button>
+        <p class="note">Ce programme est susceptible d'être modifié en fonction des conditions nivo-météorologiques ou d'un changement dans le programme des compétitions.</p>
+      </section>
+    );
+  })}
+
+  <section class="competitions">
+    <h2>Compétitions {saison.nom}</h2>
+    {courses.length === 0 ? (
+      <p>Le calendrier des compétitions sera publié ici.</p>
+    ) : (
+      <>
+        {listeMois.map((m) => (
+          <div class="mois">
+            <h3>{mois(`${m}-01`)}</h3>
+            <ul>
+              {courses.filter((c) => c.date_debut.startsWith(m)).map((c) => (
+                <li data-groupes={c.groupes.join(' ')} data-fin={c.date_fin ?? c.date_debut} class:list={{ annulee: c.annulee }}>
+                  <p class="quand">{complet(c.date_debut)}{c.date_fin && c.date_fin !== c.date_debut && ` au ${complet(c.date_fin)}`}</p>
+                  <h4>{c.lien ? <a href={c.lien}>{c.nom}</a> : c.nom}</h4>
+                  <p>{[c.annulee && 'Annulée', c.lieu, c.discipline, c.groupes.join(', ')].filter(Boolean).join(' · ')}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <p id="aucune" hidden>Aucune compétition annoncée pour ce groupe.</p>
+      </>
+    )}
+  </section>
+
+  <section class="installer" id="installer">
+    <h2>Garder le planning sur son téléphone</h2>
+    <dl>
+      <div><dt>iPhone, avec Safari</dt><dd>Touchez Partager, puis « Sur l'écran d'accueil ».</dd></div>
+      <div><dt>Android, avec Chrome</dt><dd>Ouvrez le menu ⋮, puis « Ajouter à l'écran d'accueil ».</dd></div>
+    </dl>
+    <p>L'icône du club ouvre directement le planning, même sans réseau.</p>
+  </section>
+</Page>
+
+<script>
+  const tout = <T extends HTMLElement>(s: string, e: ParentNode = document) => [...e.querySelectorAll<T>(s)];
+  const radios = tout<HTMLInputElement>('input[name=groupe]');
+  const CLE = 'planning-groupe';
+
+  // Un appareil peut refuser l'enregistrement : la page marche alors sans mémoire du groupe.
+  let choix: string | null = null;
+  try { choix = localStorage.getItem(CLE); } catch {}
+  const memorise = radios.find((r) => r.value === choix);
+  if (memorise) memorise.checked = true;
+
+  function afficher() {
+    const groupe = radios.find((r) => r.checked)!.value;
+    const aujourdhui = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
+    tout('[data-vue]').forEach((v) => (v.hidden = v.dataset.vue !== groupe));
+
+    // Les programmes terminés disparaissent, sauf le dernier s'il n'y a rien d'autre.
+    const programmes = tout('.programme');
+    const enCours = programmes.filter((p) => p.dataset.fin! >= aujourdhui);
+    const montres = enCours.length ? enCours : programmes.slice(-1);
+    programmes.forEach((p) => {
+      p.hidden = !montres.includes(p);
+      const bouton = p.querySelector<HTMLButtonElement>('.passes')!;
+      const ouvert = bouton.getAttribute('aria-expanded') === 'true';
+      const termine = p.dataset.fin! < aujourdhui;
+      let passes = 0;
+      tout('[data-jour]', p).forEach((l) => {
+        const passe = l.dataset.jour! < aujourdhui;
+        if (passe) passes++;
+        l.hidden = passe && !ouvert && !termine;
+        l.classList.toggle('passe', passe && !termine);
+        l.classList.toggle('aujourdhui', l.dataset.jour === aujourdhui);
+      });
+      bouton.hidden = !passes || termine;
+      bouton.textContent = ouvert ? 'Masquer les jours passés' : 'Voir les jours passés';
+    });
+
+    let visibles = 0;
+    tout('.competitions li').forEach((c) => {
+      c.hidden = groupe !== 'Tous' && !c.dataset.groupes!.split(' ').includes(groupe);
+      c.classList.toggle('passe', c.dataset.fin! < aujourdhui);
+      if (!c.hidden) visibles++;
+    });
+    tout('.mois').forEach((m) => (m.hidden = tout('li', m).every((c) => c.hidden)));
+    const aucune = document.getElementById('aucune');
+    if (aucune) aucune.hidden = visibles > 0;
+  }
+
+  radios.forEach((r) => r.addEventListener('change', () => {
+    try { localStorage.setItem(CLE, r.value); } catch {}
+    afficher();
+  }));
+  tout('.passes').forEach((b) => b.addEventListener('click', () => {
+    b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'));
+    afficher();
+  }));
+
+  // L'app rouverte le lendemain doit montrer le bon jour, et la dernière version en ligne.
+  let charge = Date.now();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    if (navigator.onLine && Date.now() - charge > 30 * 60_000) { charge = Date.now(); location.reload(); }
+    else afficher();
+  });
+
+  const reseau = () => (document.getElementById('hors-ligne')!.hidden = navigator.onLine);
+  addEventListener('online', reseau);
+  addEventListener('offline', reseau);
+
+  if (matchMedia('(display-mode: standalone)').matches) document.getElementById('installer')!.hidden = true;
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/planning/sw.js').catch(() => {});
+
+  reseau();
+  afficher();
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+
+  .haut { padding: clamp(2rem, 6vw, 3.5rem) var(--marge) 1.5rem; background: linear-gradient(to bottom, var(--orange), var(--marine) 45%); color: var(--blanc); }
+  h1 { margin: 0 0 1.25rem; font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+  fieldset { margin: 0; padding: 0; border: 0; }
+  legend { padding: 0; margin-bottom: 0.4rem; font-weight: 600; }
+  .groupes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; max-width: 42rem; }
+  .groupes label { position: relative; }
+  .groupes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .groupes span { display: grid; place-items: center; min-height: 48px; border: 2px solid rgb(255 255 255 / 0.55); font-weight: 700; }
+  .groupes input:checked + span { background: var(--orange); border-color: var(--orange); color: var(--marine); }
+  .groupes input:focus-visible + span { outline: 3px solid var(--blanc); outline-offset: 2px; }
+
+  .hors-ligne { margin: 0; padding: 0.75rem var(--marge); background: var(--gris); font-weight: 600; }
+
+  section { width: 100%; padding: 2rem var(--marge); }
+  section + section { border-top: 1px solid #dfe1e8; }
+  h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 1.9rem); }
+  .dates { margin: 0.2rem 0 1rem; }
+  .message { max-width: 42rem; margin: 0 0 1.25rem; padding: 0.8rem 1rem; background: var(--orange); font-weight: 600; }
+  .note { max-width: 42rem; margin: 1rem 0 0; font-size: 0.95rem; }
+
+  table { width: 100%; max-width: 42rem; border-collapse: separate; border-spacing: 0 4px; table-layout: fixed; }
+  thead th { padding: 0.25rem 0; font-size: 0.9rem; font-weight: 600; }
+  tbody th { font-weight: 400; text-align: left; white-space: nowrap; }
+  tbody th b { font-size: 1.15rem; }
+
+  .ski { background: var(--marine); color: var(--blanc); }
+  .repos { background: var(--gris); color: #55586b; }
+  .course { background: var(--orange); color: var(--marine); }
+  .incertain { background: repeating-linear-gradient(135deg, #fbd9c5 0 8px, #fdebe0 8px 16px); color: var(--marine); }
+
+  .jours th:first-child { width: 6.6rem; }
+  .jours td { height: 48px; padding: 0.3rem; font-weight: 600; line-height: 1.2; text-align: center; }
+  .jours .repos { font-weight: 400; }
+  .jours td + td { border-left: 4px solid var(--blanc); }
+  .aujourdhui th { font-weight: 700; color: var(--orange-texte); }
+  .jours .aujourdhui th::before, .tous .aujourdhui th::before { content: "Aujourd'hui"; display: block; font-size: 0.78rem; line-height: 1.2; }
+  .jours .aujourdhui td { height: 72px; font-size: 1.15rem; }
+  .passe { opacity: 0.6; }
+
+  .legende { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 0; }
+  .legende span { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .legende i { min-width: 1.8rem; padding: 0 0.3rem; font-style: normal; font-weight: 700; text-align: center; }
+  .aide { margin: 0.4rem 0 0.75rem; font-size: 0.95rem; }
+  .tous th:first-child { width: 5.3rem; }
+  .tous thead th { font-size: clamp(0.68rem, 3.2vw, 0.9rem); }
+  .tous td { padding: 0 0 0 4px; }
+  .tous td > span { display: block; font-size: 0.85rem; font-weight: 700; line-height: 1.55rem; text-align: center; }
+  .tous td > .repos { font-weight: 400; }
+
+  .passes { min-height: 44px; margin-top: 0.5rem; padding: 0.4rem 1rem; border: 2px solid var(--marine); background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+  .passes:hover { background: var(--gris); }
+
+  .competitions > p { margin: 0.75rem 0 0; }
+  h3 { margin: 1.5rem 0 0.5rem; font-size: 1.15rem; }
+  h3::first-letter { text-transform: uppercase; }
+  ul { max-width: 42rem; margin: 0; padding: 0; list-style: none; }
+  li { padding: 0.75rem 0; border-top: 1px solid #dfe1e8; }
+  li p { margin: 0; }
+  .quand { font-weight: 600; color: var(--orange-texte); }
+  .quand::first-letter { text-transform: uppercase; }
+  h4 { margin: 0.1rem 0; font-size: 1.1rem; }
+  .annulee h4 { text-decoration: line-through; }
+
+  .installer { background: var(--gris); }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem 2rem; max-width: 42rem; margin: 1rem 0; }
+  dt { font-weight: 700; }
+  dd { margin: 0; }
+  .installer > p { margin: 0; }
+
+  @media (min-width: 40rem) { .groupes { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+</style>

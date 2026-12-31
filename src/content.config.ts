@@ -3,6 +3,7 @@ import { z } from 'astro/zod';
 import { file, glob } from 'astro/loaders';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
+import { groupes, joursEntre } from './planning';
 
 // Ce fichier contrôle les contenus. Une erreur arrête la construction du site :
 // la version en ligne reste alors inchangée.
@@ -129,4 +130,59 @@ const saison = defineCollection({
   }),
 });
 
-export const collections = { partenaires, evenements, club, saison };
+// Planning des adhérents : programme des vacances et compétitions.
+const groupe = z.enum(groupes, { error: `Groupe inconnu. Groupes possibles : ${groupes.join(', ')}.` });
+
+const codes = (champ: string) =>
+  z.string({ error: `« ${champ} » est obligatoire.` })
+    .transform((v) => v.trim().split(/\s+/))
+    .pipe(z.array(z.enum(['S', 'R', 'C', 'C/R'], { error: `« ${champ} » : lettres possibles S, R, C ou C/R.` })));
+
+const planning = defineCollection({
+  loader: file('src/data/planning.yaml', {
+    parser: (t) => Object.fromEntries((parse(t) ?? []).map((p: { debut: string }) => [String(p.debut), p])),
+  }),
+  schema: z
+    .strictObject({
+      titre: texte('titre'),
+      debut: jour('debut'),
+      fin: jour('fin'),
+      message: facultatif(z.string()),
+      groupes: z.partialRecord(groupe, z.strictObject({ matin: codes('matin'), apres_midi: codes('apres_midi') })),
+    })
+    .superRefine((p, ctx) => {
+      if (p.fin < p.debut) return ctx.addIssue({ code: 'custom', message: '« fin » est avant « debut ».', path: ['fin'] });
+      const attendu = joursEntre(p.debut, p.fin).length;
+      for (const [nom, g] of Object.entries(p.groupes)) {
+        for (const champ of ['matin', 'apres_midi'] as const) {
+          const n = g![champ].length;
+          if (n !== attendu) {
+            ctx.addIssue({ code: 'custom', message: `${n} lettres au lieu de ${attendu} (une par jour).`, path: ['groupes', nom, champ] });
+          }
+        }
+      }
+    }),
+});
+
+const competitions = defineCollection({
+  loader: file('src/data/competitions.yaml', {
+    parser: (t) => Object.fromEntries((parse(t) ?? []).map((c: object, i: number) => [`course-${i + 1}`, c])),
+  }),
+  schema: z
+    .strictObject({
+      nom: texte('nom'),
+      date_debut: jour('date_debut'),
+      date_fin: facultatif(jour('date_fin')),
+      lieu: facultatif(z.string()),
+      discipline: facultatif(z.string()),
+      groupes: z.array(groupe).min(1, { error: '« groupes » doit contenir au moins un groupe.' }),
+      lien: facultatif(lien),
+      annulee: ouiNon('annulee'),
+    })
+    .refine((c) => !c.date_fin || c.date_fin >= c.date_debut, {
+      error: '« date_fin » est avant « date_debut ».',
+      path: ['date_fin'],
+    }),
+});
+
+export const collections = { partenaires, evenements, club, saison, planning, competitions };

@@ -1,0 +1,15 @@
+# Calendrier des compétitions de la saison, affiché sur la page Planning.
+# Tant que la liste est vide, la page indique que le calendrier sera publié ici.
+#
+# Pour commencer, remplacer [] ci-dessous par des fiches comme celle-ci :
+#
+# - nom: Nom de la course
+#   date_debut: 2027-01-31
+#   date_fin:                 (facultatif)
+#   lieu: Station             (facultatif)
+#   discipline: Slalom        (facultatif)
+#   groupes: [U14, U16]       (parmi U18/U21, U16, U14, U12, U8/U10)
+#   lien:                     (facultatif)
+#   annulee: non
+
+[]

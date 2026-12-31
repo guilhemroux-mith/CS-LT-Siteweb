@@ -19,6 +19,8 @@ Tout ce qui change se trouve dans ces fichiers. On peut les modifier directement
 |---|---|
 | Un partenaire | `src/data/partenaires.yaml`, et son logo dans `src/assets/partenaires` |
 | Un événement | Un fichier par événement dans `src/content/evenements`, en copiant `_modele.md` |
+| Le programme des vacances (page Planning) | `src/data/planning.yaml` |
+| Le calendrier des compétitions (page Planning) | `src/data/competitions.yaml` |
 | Les tests d'entrée, les entraîneurs, la section adultes | `src/data/saison.yaml` |
 | L'adresse, le mail, les réseaux, les mentions légales | `src/data/club.yaml` |
 
