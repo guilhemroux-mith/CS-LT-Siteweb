@@ -1,15 +1,517 @@
 # Calendrier des compétitions de la saison, affiché sur la page Planning.
-# Tant que la liste est vide, la page indique que le calendrier sera publié ici.
 #
-# Pour commencer, remplacer [] ci-dessous par des fiches comme celle-ci :
-#
-# - nom: Nom de la course
-#   date_debut: 2027-01-31
-#   date_fin:                 (facultatif)
-#   lieu: Station             (facultatif)
-#   discipline: Slalom        (facultatif)
-#   groupes: [U14, U16]       (parmi U18/U21, U16, U14, U12, U8/U10)
-#   lien:                     (facultatif)
-#   annulee: non
+# Une fiche par épreuve. Obligatoire : nom, date_debut, categories.
+#   date_fin    : dernier jour, si l'épreuve dure plusieurs jours
+#   lieu, discipline, detail, lien : facultatifs
+#   categories  : parmi U8, U10, U12, U14, U16, U18, U21
+#   genre       : filles ou garcons. Ne rien mettre si l'épreuve est pour tous.
+#   type        : course (par défaut), stage, pause (sans entraînement) ou autre
+#   a_confirmer : oui affiche « À confirmer »
+#   annulee     : oui barre l'épreuve et affiche « Annulée »
 
-[]
+# ---------- Novembre 2026 ----------
+
+- nom: "Camp technique"
+  date_debut: 2026-11-24
+  date_fin: 2026-11-27
+  lieu: "Val Cenis Bonneval"
+  categories: [U16]
+  type: stage
+  detail: "4D 4H. Limitation (10+5) ? Camp SA ? Maurienne ?"
+  a_confirmer: oui
+
+# ---------- Décembre 2026 ----------
+
+- nom: "Coq de Bronze"
+  date_debut: 2026-12-30
+  lieu: "Val Thorens"
+  discipline: "Géant"
+  categories: [U16]
+
+# ---------- Janvier 2027 ----------
+
+- nom: "Grand Prix"
+  date_debut: 2027-01-02
+  lieu: "Les Menuires"
+  discipline: "Slalom"
+  categories: [U14, U16, U18]
+
+- nom: "Coq de Bronze"
+  date_debut: 2027-01-03
+  lieu: "Courchevel"
+  discipline: "Géant"
+  categories: [U14]
+
+- nom: "Coupe d'Argent"
+  date_debut: 2027-01-03
+  lieu: "Les Saisies"
+  discipline: "Géant"
+  categories: [U16]
+  genre: filles
+
+- nom: "Coupe d'Argent"
+  date_debut: 2027-01-03
+  lieu: "Notre-Dame-de-Bellecombe"
+  discipline: "Slalom"
+  categories: [U16]
+  genre: garcons
+
+- nom: "Coupe d'Argent"
+  date_debut: 2027-01-04
+  lieu: "Notre-Dame-de-Bellecombe"
+  discipline: "Slalom"
+  categories: [U16]
+  genre: filles
+
+- nom: "Coupe d'Argent"
+  date_debut: 2027-01-04
+  lieu: "Les Saisies"
+  discipline: "Géant"
+  categories: [U16]
+  genre: garcons
+
+- nom: "Coq de Bronze"
+  date_debut: 2027-01-10
+  lieu: "Les Menuires"
+  discipline: "Slalom"
+  categories: [U14]
+
+- nom: "Coupe d'Argent"
+  date_debut: 2027-01-15
+  lieu: "Valloire"
+  discipline: "Géant"
+  categories: [U16]
+  genre: filles
+
+- nom: "Coupe d'Argent"
+  date_debut: 2027-01-15
+  lieu: "Valmeinier"
+  discipline: "Slalom"
+  categories: [U16]
+  genre: garcons
+
+- nom: "Coupe d'Argent"
+  date_debut: 2027-01-16
+  lieu: "Valmeinier"
+  discipline: "Slalom"
+  categories: [U16]
+  genre: filles
+
+- nom: "Coupe d'Argent"
+  date_debut: 2027-01-16
+  lieu: "Valloire"
+  discipline: "Géant"
+  categories: [U16]
+  genre: garcons
+
+- nom: "Grand Prix"
+  date_debut: 2027-01-16
+  lieu: "Val Thorens"
+  discipline: "Géant"
+  categories: [U14, U16, U18]
+
+- nom: "Coupe d'Argent"
+  date_debut: 2027-01-17
+  lieu: "Valmeinier"
+  discipline: "Slalom"
+  categories: [U16]
+
+- nom: "Camp vitesse"
+  date_debut: 2027-01-19
+  date_fin: 2027-01-20
+  lieu: "Val Thorens"
+  categories: [U14]
+  type: stage
+  detail: "Entraînement par district : Maurienne, CACS, BVAB"
+
+- nom: "Camp vitesse"
+  date_debut: 2027-01-21
+  date_fin: 2027-01-22
+  lieu: "Val Thorens"
+  categories: [U14]
+  type: stage
+  detail: "Entraînement par district : Tarentaise (notre club) et Haute Tarentaise"
+
+- nom: "Coq de Bronze"
+  date_debut: 2027-01-23
+  lieu: "Pralognan"
+  discipline: "Slalom"
+  categories: [U12]
+
+- nom: "Grand Prix"
+  date_debut: 2027-01-23
+  lieu: "Champagny"
+  discipline: "Slalom"
+  categories: [U14, U16, U18]
+
+- nom: "Camp vitesse district"
+  date_debut: 2027-01-26
+  date_fin: 2027-01-27
+  categories: [U12]
+  type: stage
+  a_confirmer: oui
+
+- nom: "2 super-G"
+  date_debut: 2027-01-28
+  lieu: "Orelle"
+  discipline: "Super-G"
+  categories: [U14]
+  genre: filles
+
+- nom: "Coupe d'Argent"
+  date_debut: 2027-01-29
+  lieu: "St Jean"
+  discipline: "Slalom"
+  categories: [U14]
+  genre: filles
+
+- nom: "2 super-G"
+  date_debut: 2027-01-29
+  lieu: "Orelle"
+  discipline: "Super-G"
+  categories: [U14]
+  genre: garcons
+
+- nom: "Coq de Bronze"
+  date_debut: 2027-01-30
+  lieu: "Valmorel"
+  discipline: "Géant"
+  categories: [U12]
+
+- nom: "Coupe d'Argent"
+  date_debut: 2027-01-30
+  lieu: "St Sorlin"
+  discipline: "Géant"
+  categories: [U14]
+  genre: filles
+
+- nom: "Coupe d'Argent"
+  date_debut: 2027-01-30
+  lieu: "St Jean"
+  discipline: "Slalom"
+  categories: [U14]
+  genre: garcons
+
+- nom: "Coupe d'Argent"
+  date_debut: 2027-01-31
+  lieu: "St Sorlin"
+  discipline: "Géant"
+  categories: [U14]
+  genre: garcons
+
+- nom: "Grand Prix"
+  date_debut: 2027-01-31
+  lieu: "Pralognan"
+  discipline: "Slalom"
+  categories: [U14, U16, U18]
+  a_confirmer: oui
+
+# ---------- Février 2027 ----------
+
+- nom: "Écureuil d'Or 1"
+  date_debut: 2027-02-01
+  date_fin: 2027-02-04
+  lieu: "Auron Isola"
+  discipline: "Géant, slalom, super-G"
+  categories: [U16]
+
+- nom: "Camp vitesse"
+  date_debut: 2027-02-03
+  date_fin: 2027-02-05
+  lieu: "Orelle"
+  categories: [U12]
+  type: stage
+  detail: "Entraînement et course, 1D 1H"
+
+- nom: "Camp vitesse (repli)"
+  date_debut: 2027-02-03
+  date_fin: 2027-02-04
+  lieu: "Val Thorens"
+  categories: [U14]
+  type: stage
+
+- nom: "Grand Prix nocturne"
+  date_debut: 2027-02-06
+  lieu: "Courchevel"
+  discipline: "Géant"
+  categories: [U14, U16, U18]
+
+- nom: "Coq de Bronze demi-district"
+  date_debut: 2027-02-07
+  lieu: "Courchevel"
+  categories: [U8, U10]
+  detail: "U10 et 2e année U8"
+
+- nom: "Coq de Bronze"
+  date_debut: 2027-02-07
+  lieu: "Méribel"
+  discipline: "Slalom"
+  categories: [U14]
+
+- nom: "Semaine sans entraînement"
+  date_debut: 2027-02-08
+  date_fin: 2027-02-12
+  categories: [U10, U12, U14, U16]
+  type: pause
+
+- nom: "Grand Prix nocturne"
+  date_debut: 2027-02-13
+  lieu: "Méribel"
+  discipline: "Slalom"
+  categories: [U14, U16, U18]
+  detail: "Catégories à confirmer"
+
+- nom: "Carré Neige"
+  date_debut: 2027-02-14
+  lieu: "Crest-Voland Arêches"
+  discipline: "Géant"
+  categories: [U12]
+
+- nom: "Grand Prix"
+  date_debut: 2027-02-16
+  lieu: "La Tania"
+  discipline: "Slalom"
+  categories: [U14, U16, U18]
+
+- nom: "Skicross"
+  date_debut: 2027-02-21
+  lieu: "Val Thorens"
+  discipline: "Skicross"
+  categories: [U12]
+
+- nom: "Skicross"
+  date_debut: 2027-02-22
+  lieu: "Val Thorens"
+  discipline: "Skicross"
+  categories: [U14]
+
+- nom: "Coq de Bronze district"
+  date_debut: 2027-02-23
+  lieu: "La Tania"
+  categories: [U10]
+
+- nom: "Coq de Bronze"
+  date_debut: 2027-02-24
+  lieu: "Les Menuires"
+  discipline: "Géant"
+  categories: [U12]
+
+- nom: "Coq de Bronze"
+  date_debut: 2027-02-28
+  lieu: "Val Thorens"
+  discipline: "Géant"
+  categories: [U14]
+
+- nom: "Camp vitesse"
+  date_debut: 2027-02-28
+  lieu: "Méribel"
+  discipline: "Super-G"
+  categories: [U16]
+  genre: filles
+  type: stage
+
+# ---------- Mars 2027 ----------
+
+- nom: "Coupe d'Argent IR"
+  date_debut: 2027-03-01
+  lieu: "Méribel"
+  discipline: "Super-G"
+  categories: [U16]
+  genre: filles
+
+- nom: "Camp vitesse"
+  date_debut: 2027-03-02
+  lieu: "Méribel"
+  discipline: "Super-G"
+  categories: [U16]
+  genre: garcons
+  type: stage
+
+- nom: "Coq de Bronze"
+  date_debut: 2027-03-03
+  lieu: "Courchevel"
+  discipline: "Slalom"
+  categories: [U12]
+
+- nom: "Coupe d'Argent IR"
+  date_debut: 2027-03-03
+  lieu: "Méribel"
+  discipline: "Super-G"
+  categories: [U16]
+  genre: garcons
+
+- nom: "Coupe d'Argent IR"
+  date_debut: 2027-03-06
+  lieu: "Les Menuires"
+  discipline: "Slalom"
+  categories: [U16]
+
+- nom: "Coq de Bronze demi-district"
+  date_debut: 2027-03-07
+  lieu: "Pralognan"
+  categories: [U8, U10]
+  detail: "U10 et 2e année U8"
+
+- nom: "IR"
+  date_debut: 2027-03-07
+  lieu: "La Plagne"
+  discipline: "Géant"
+  categories: [U14]
+  genre: filles
+
+- nom: "Coupe d'Argent IR"
+  date_debut: 2027-03-07
+  lieu: "Les Arcs"
+  discipline: "Slalom"
+  categories: [U14]
+  genre: garcons
+
+- nom: "Coupe d'Argent IR"
+  date_debut: 2027-03-07
+  lieu: "Les Menuires"
+  discipline: "Géant"
+  categories: [U16]
+
+- nom: "Coupe d'Argent IR"
+  date_debut: 2027-03-08
+  lieu: "Les Arcs"
+  discipline: "Slalom"
+  categories: [U14]
+  genre: filles
+
+- nom: "IR"
+  date_debut: 2027-03-08
+  lieu: "La Plagne"
+  discipline: "Géant"
+  categories: [U14]
+  genre: garcons
+
+- nom: "Coupe d'Argent IR"
+  date_debut: 2027-03-08
+  lieu: "Les Menuires"
+  discipline: "Géant"
+  categories: [U16]
+
+- nom: "Carré Neige"
+  date_debut: 2027-03-10
+  lieu: "Margériaz"
+  discipline: "Slalom"
+  categories: [U12]
+
+- nom: "Coq de Bronze"
+  date_debut: 2027-03-13
+  lieu: "Méribel"
+  discipline: "Skicross"
+  categories: [U10]
+
+- nom: "Ben'J"
+  date_debut: 2027-03-13
+  date_fin: 2027-03-16
+  lieu: "Peyragudes"
+  categories: [U14]
+
+- nom: "Grand Prix"
+  date_debut: 2027-03-13
+  lieu: "Valmorel"
+  discipline: "Slalom"
+  categories: [U14, U16, U18]
+
+- nom: "Micro coupe"
+  date_debut: 2027-03-14
+  lieu: "Méribel"
+  discipline: "Skicross"
+  categories: [U8]
+
+- nom: "Écureuil d'Or 2"
+  date_debut: 2027-03-19
+  date_fin: 2027-03-23
+  lieu: "Méribel Courchevel"
+  categories: [U16]
+
+- nom: "Coq d'Or"
+  date_debut: 2027-03-24
+  date_fin: 2027-03-27
+  lieu: "Megève"
+  categories: [U12, U14]
+  detail: "Années 2013, 2014, 2015 et 2016"
+
+- nom: "Grand Prix"
+  date_debut: 2027-03-27
+  lieu: "Val Thorens"
+  discipline: "Géant"
+  categories: [U14, U16, U18]
+
+- nom: "Micro coupe district"
+  date_debut: 2027-03-28
+  lieu: "Val Thorens"
+  categories: [U8]
+
+- nom: "Scara, qualifications"
+  date_debut: 2027-03-30
+  date_fin: 2027-03-31
+  lieu: "Val d'Isère"
+  discipline: "Géant"
+  categories: [U14, U16]
+
+# ---------- Avril 2027 ----------
+
+- nom: "Scara FIS"
+  date_debut: 2027-04-01
+  date_fin: 2027-04-02
+  lieu: "Val d'Isère"
+  discipline: "Super-G, slalom"
+  categories: [U14, U16]
+
+- nom: "Coq de Bronze"
+  date_debut: 2027-04-07
+  lieu: "Courchevel"
+  discipline: "Parallèle"
+  categories: [U12]
+
+- nom: "Finale Écureuil d'Or"
+  date_debut: 2027-04-07
+  date_fin: 2027-04-09
+  lieu: "Les Orres"
+  categories: [U16]
+
+- nom: "Coq de Bronze district"
+  date_debut: 2027-04-10
+  lieu: "Les Menuires"
+  categories: [U10]
+
+- nom: "Finale Écureuil d'Or"
+  date_debut: 2027-04-10
+  categories: [U16]
+
+- nom: "Finale Coupe d'Argent"
+  date_debut: 2027-04-11
+  lieu: "Courchevel"
+  discipline: "Parallèle"
+  categories: [U12]
+
+- nom: "Coupe de la Fédération"
+  date_debut: 2027-04-11
+  categories: [U14, U16]
+
+- nom: "Finale Coupe d'Argent"
+  date_debut: 2027-04-12
+  lieu: "Courchevel"
+  discipline: "Parallèle"
+  categories: [U14]
+
+- nom: "Finale Coupe d'Argent"
+  date_debut: 2027-04-13
+  lieu: "Courchevel"
+  discipline: "Parallèle"
+  categories: [U16]
+
+- nom: "Entrée en 6e"
+  date_debut: 2027-04-25
+  categories: [U12]
+  type: autre
+
+- nom: "Tests physiques"
+  date_debut: 2027-04-25
+  lieu: "Albertville"
+  categories: [U16]
+  type: autre

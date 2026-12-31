@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Page from '../../layouts/Page.astro';
-import { groupes, joursEntre } from '../../planning';
+import { ages, groupes, joursEntre, naissances } from '../../planning';
 import { saison } from '../../donnees';
 import { periode } from '../../dates';
 
@@ -22,7 +22,22 @@ const libelle = { S: 'Ski', R: 'Repos', C: 'Course', 'C/R': 'Course ou repos' };
 const classe = { S: 'ski', R: 'repos', C: 'course', 'C/R': 'incertain' };
 const journee = { ...libelle, S: 'Ski toute la journée' };
 
-const listeMois = [...new Set(courses.map((c) => c.date_debut.slice(0, 7)))];
+const nature = { course: 'Course', stage: 'Stage', pause: 'Repos', autre: 'Autre' };
+const teinte = { course: 'course', stage: 'ski', pause: 'repos', autre: 'autre' };
+const genres = { filles: 'Filles', garcons: 'Garçons' };
+
+// Épreuves regroupées par mois, puis par dates identiques.
+const listeMois = [...new Set(courses.map((c) => c.date_debut.slice(0, 7)))].map((m) => {
+  const duMois = courses.filter((c) => c.date_debut.startsWith(m));
+  const dates = [...new Set(duMois.map((c) => `${c.date_debut} ${c.date_fin ?? c.date_debut}`))].sort();
+  return {
+    m,
+    dates: dates.map((d) => {
+      const [debut, fin] = d.split(' ');
+      return { debut, fin, liste: duMois.filter((c) => c.date_debut === debut && (c.date_fin ?? c.date_debut) === fin) };
+    }),
+  };
+});
 ---
 <Page titre="Planning" description="Programme des vacances et compétitions du Club des Sports de La Tania, groupe par groupe.">
   <Fragment slot="tete">
@@ -36,11 +51,14 @@ const listeMois = [...new Set(courses.map((c) => c.date_debut.slice(0, 7)))];
     <fieldset>
       <legend>Groupe</legend>
       <div class="groupes">
-        {[...groupes, 'Tous'].map((g) => (
-          <label><input type="radio" name="groupe" value={g} checked={g === 'Tous'} /><span>{g}</span></label>
+        {groupes.map((g) => (
+          <label><input type="radio" name="groupe" value={g} /><span>{g}<small>{ages(g)}</small></span></label>
         ))}
+        <label><input type="radio" name="groupe" value="Tous" checked /><span>Tous</span></label>
       </div>
+      {groupes.map((g) => <p class="naissances" data-vue={g} hidden>{naissances(g, saison.nom)}</p>)}
     </fieldset>
+    {courses.length > 0 && <p class="raccourci"><a href="#competitions">Voir les compétitions</a></p>}
   </div>
 
   <p class="hors-ligne" id="hors-ligne" role="status" hidden>Hors connexion : voici la dernière version enregistrée sur votre appareil.</p>
@@ -114,27 +132,47 @@ const listeMois = [...new Set(courses.map((c) => c.date_debut.slice(0, 7)))];
     );
   })}
 
-  <section class="competitions">
+  <section class="competitions" id="competitions">
     <h2>Compétitions {saison.nom}</h2>
     {courses.length === 0 ? (
       <p>Le calendrier des compétitions sera publié ici.</p>
     ) : (
       <>
-        {listeMois.map((m) => (
-          <div class="mois">
+        <p class="note">Calendrier prévisionnel. Dates et participation à confirmer auprès du club.</p>
+        <fieldset class="genre">
+          <legend class="invisible">Filles ou garçons</legend>
+          {[['Tous', 'Tous'], ['filles', 'Filles'], ['garcons', 'Garçons']].map(([v, nom]) => (
+            <label><input type="radio" name="genre" value={v} checked={v === 'Tous'} /><span>{nom}</span></label>
+          ))}
+        </fieldset>
+        <nav class="aller" aria-label="Mois">
+          {listeMois.map(({ m }) => <a href={`#mois-${m}`}>{mois(`${m}-01`).split(' ')[0]}</a>)}
+        </nav>
+        {listeMois.map(({ m, dates }) => (
+          <div class="mois" id={`mois-${m}`}>
             <h3>{mois(`${m}-01`)}</h3>
-            <ul>
-              {courses.filter((c) => c.date_debut.startsWith(m)).map((c) => (
-                <li data-groupes={c.groupes.join(' ')} data-fin={c.date_fin ?? c.date_debut} class:list={{ annulee: c.annulee }}>
-                  <p class="quand">{complet(c.date_debut)}{c.date_fin && c.date_fin !== c.date_debut && ` au ${complet(c.date_fin)}`}</p>
-                  <h4>{c.lien ? <a href={c.lien}>{c.nom}</a> : c.nom}</h4>
-                  <p>{[c.annulee && 'Annulée', c.lieu, c.discipline, c.groupes.join(', ')].filter(Boolean).join(' · ')}</p>
-                </li>
-              ))}
-            </ul>
+            {dates.map(({ debut, fin, liste }) => (
+              <div class="date" data-debut={debut} data-fin={fin}>
+                <h4 aria-label={fin === debut ? complet(debut) : `du ${complet(debut)} au ${complet(fin)}`}>
+                  <span>{semaine(debut)}</span> <b>{numero(debut)}</b>
+                  {fin !== debut && <span class="fin">au <span>{semaine(fin)}</span> <b>{numero(fin)}</b></span>}
+                </h4>
+                <ul>
+                  {liste.map((c) => (
+                    <li data-categories={c.categories.join(' ')} data-genre={c.genre} class:list={{ annulee: c.annulee }}>
+                        <p class="nom">{c.lien ? <a href={c.lien}>{c.nom}</a> : c.nom}{c.lieu && `, ${c.lieu}`}</p>
+                        <p><i class={teinte[c.type]}>{nature[c.type]}</i> {[c.discipline, c.genre && genres[c.genre], c.categories.join(', ')].filter(Boolean).join(' · ')}</p>
+                        {c.detail && <p>{c.detail}</p>}
+                        {(c.annulee || c.a_confirmer) && <p class="etat">{c.annulee ? 'Annulée' : 'À confirmer'}</p>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         ))}
-        <p id="aucune" hidden>Aucune compétition annoncée pour ce groupe.</p>
+        <p id="aucune" hidden>Aucune compétition à venir pour ce choix.</p>
+        <button type="button" class="passes" id="courses-passees" aria-expanded="false" hidden>Voir les dates passées</button>
       </>
     )}
   </section>
@@ -151,56 +189,78 @@ const listeMois = [...new Set(courses.map((c) => c.date_debut.slice(0, 7)))];
 
 <script>
   const tout = <T extends HTMLElement>(s: string, e: ParentNode = document) => [...e.querySelectorAll<T>(s)];
-  const radios = tout<HTMLInputElement>('input[name=groupe]');
-  const CLE = 'planning-groupe';
+  const filtres = ['groupe', 'genre'].map((nom) => ({
+    cle: `planning-${nom}`,
+    radios: tout<HTMLInputElement>(`input[name=${nom}]`),
+  }));
+  const valeur = (i: number) => filtres[i].radios.find((r) => r.checked)?.value ?? 'Tous';
 
-  // Un appareil peut refuser l'enregistrement : la page marche alors sans mémoire du groupe.
-  let choix: string | null = null;
-  try { choix = localStorage.getItem(CLE); } catch {}
-  const memorise = radios.find((r) => r.value === choix);
-  if (memorise) memorise.checked = true;
+  // Un appareil peut refuser l'enregistrement : la page marche alors sans mémoire des filtres.
+  filtres.forEach(({ cle, radios }) => {
+    let choix: string | null = null;
+    try { choix = localStorage.getItem(cle); } catch {}
+    const memorise = radios.find((r) => r.value === choix);
+    if (memorise) memorise.checked = true;
+  });
 
   function afficher() {
-    const groupe = radios.find((r) => r.checked)!.value;
+    const groupe = valeur(0);
+    const genre = valeur(1);
     const aujourdhui = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
     tout('[data-vue]').forEach((v) => (v.hidden = v.dataset.vue !== groupe));
 
-    // Les programmes terminés disparaissent, sauf le dernier s'il n'y a rien d'autre.
-    const programmes = tout('.programme');
-    const enCours = programmes.filter((p) => p.dataset.fin! >= aujourdhui);
-    const montres = enCours.length ? enCours : programmes.slice(-1);
-    programmes.forEach((p) => {
-      p.hidden = !montres.includes(p);
+    // Un programme de vacances disparaît une fois terminé.
+    tout('.programme').forEach((p) => {
+      p.hidden = p.dataset.fin! < aujourdhui;
       const bouton = p.querySelector<HTMLButtonElement>('.passes')!;
       const ouvert = bouton.getAttribute('aria-expanded') === 'true';
-      const termine = p.dataset.fin! < aujourdhui;
       let passes = 0;
       tout('[data-jour]', p).forEach((l) => {
         const passe = l.dataset.jour! < aujourdhui;
         if (passe) passes++;
-        l.hidden = passe && !ouvert && !termine;
-        l.classList.toggle('passe', passe && !termine);
+        l.hidden = passe && !ouvert;
+        l.classList.toggle('passe', passe);
         l.classList.toggle('aujourdhui', l.dataset.jour === aujourdhui);
       });
-      bouton.hidden = !passes || termine;
+      bouton.hidden = !passes;
       bouton.textContent = ouvert ? 'Masquer les jours passés' : 'Voir les jours passés';
     });
 
+    const boutonCourses = document.getElementById('courses-passees');
+    const ouvert = boutonCourses?.getAttribute('aria-expanded') === 'true';
     let visibles = 0;
-    tout('.competitions li').forEach((c) => {
-      c.hidden = groupe !== 'Tous' && !c.dataset.groupes!.split(' ').includes(groupe);
-      c.classList.toggle('passe', c.dataset.fin! < aujourdhui);
-      if (!c.hidden) visibles++;
+    let passees = 0;
+    tout('.date').forEach((d) => {
+      const passe = d.dataset.fin! < aujourdhui;
+      let retenues = 0;
+      tout('li', d).forEach((c) => {
+        const cats = c.dataset.categories!.split(' ');
+        const bonGroupe = groupe === 'Tous' || groupe.split('/').some((g) => cats.includes(g));
+        const bonGenre = genre === 'Tous' || !c.dataset.genre || c.dataset.genre === genre;
+        c.hidden = !(bonGroupe && bonGenre);
+        if (!c.hidden) retenues++;
+      });
+      if (passe && retenues) passees++;
+      d.hidden = !retenues || (passe && !ouvert);
+      d.classList.toggle('passe', passe);
+      d.classList.toggle('aujourdhui', d.dataset.debut! <= aujourdhui && !passe);
+      if (!d.hidden) visibles++;
     });
-    tout('.mois').forEach((m) => (m.hidden = tout('li', m).every((c) => c.hidden)));
-    const aucune = document.getElementById('aucune');
-    if (aucune) aucune.hidden = visibles > 0;
+    tout('.mois').forEach((m) => {
+      m.hidden = tout('.date', m).every((d) => d.hidden);
+      document.querySelector<HTMLElement>(`.aller a[href="#${m.id}"]`)!.hidden = m.hidden;
+    });
+    if (boutonCourses) {
+      boutonCourses.hidden = !passees;
+      boutonCourses.textContent = ouvert ? 'Masquer les dates passées' : 'Voir les dates passées';
+      document.getElementById('aucune')!.hidden = visibles > 0;
+    }
   }
 
-  radios.forEach((r) => r.addEventListener('change', () => {
-    try { localStorage.setItem(CLE, r.value); } catch {}
+  filtres.forEach(({ cle, radios }) => radios.forEach((r) => r.addEventListener('change', () => {
+    try { localStorage.setItem(cle, r.value); } catch {}
     afficher();
-  }));
+  })));
   tout('.passes').forEach((b) => b.addEventListener('click', () => {
     b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'));
     afficher();
@@ -235,7 +295,9 @@ const listeMois = [...new Set(courses.map((c) => c.date_debut.slice(0, 7)))];
   .groupes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; max-width: 42rem; }
   .groupes label { position: relative; }
   .groupes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  .groupes span { display: grid; place-items: center; min-height: 48px; border: 2px solid rgb(255 255 255 / 0.55); font-weight: 700; }
+  .groupes span { display: grid; place-content: center; justify-items: center; height: 100%; min-height: 58px; line-height: 1.25; border: 2px solid rgb(255 255 255 / 0.55); font-weight: 700; }
+  .groupes small { font-size: 0.85rem; font-weight: 500; }
+  .naissances { margin: 0.7rem 0 0; font-size: 0.95rem; }
   .groupes input:checked + span { background: var(--orange); border-color: var(--orange); color: var(--marine); }
   .groupes input:focus-visible + span { outline: 3px solid var(--blanc); outline-offset: 2px; }
 
@@ -280,16 +342,36 @@ const listeMois = [...new Set(courses.map((c) => c.date_debut.slice(0, 7)))];
   .passes { min-height: 44px; margin-top: 0.5rem; padding: 0.4rem 1rem; border: 2px solid var(--marine); background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
   .passes:hover { background: var(--gris); }
 
-  .competitions > p { margin: 0.75rem 0 0; }
-  h3 { margin: 1.5rem 0 0.5rem; font-size: 1.15rem; }
+  .raccourci { margin: 1rem 0 0; }
+  .raccourci a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blanc); font-weight: 600; }
+
+  .competitions { scroll-margin-top: 0; }
+  .competitions > .note { margin: 0.4rem 0 1rem; }
+  .genre { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .genre label { position: relative; }
+  .genre input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .genre span { display: grid; place-items: center; min-height: 44px; padding: 0 0.8rem; border: 2px solid var(--marine); font-size: 0.95rem; font-weight: 600; }
+  .genre input:checked + span { background: var(--marine); color: var(--blanc); }
+  .genre input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .aller { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin-top: 0.6rem; }
+  .aller a { display: inline-block; line-height: 44px; font-weight: 600; }
+  .aller a::first-letter { text-transform: uppercase; }
+
+  .mois { max-width: 42rem; }
+  h3 { margin: 1.5rem 0 0.6rem; font-size: 1.25rem; }
   h3::first-letter { text-transform: uppercase; }
-  ul { max-width: 42rem; margin: 0; padding: 0; list-style: none; }
-  li { padding: 0.75rem 0; border-top: 1px solid #dfe1e8; }
-  li p { margin: 0; }
-  .quand { font-weight: 600; color: var(--orange-texte); }
-  .quand::first-letter { text-transform: uppercase; }
-  h4 { margin: 0.1rem 0; font-size: 1.1rem; }
-  .annulee h4 { text-decoration: line-through; }
+  .date { display: grid; grid-template-columns: 5.3rem minmax(0, 1fr); gap: 0 0.75rem; padding: 0.7rem 0; border-top: 1px solid #dfe1e8; }
+  h4 { margin: 0; font-size: 1rem; font-weight: 400; line-height: 1.5; white-space: nowrap; }
+  h4 b { font-size: 1.15rem; }
+  h4 .fin { display: block; }
+  .date.aujourdhui h4 { font-weight: 700; color: var(--orange-texte); }
+  ul { display: grid; gap: 0.8rem; margin: 0; padding: 0; list-style: none; }
+  li p { margin: 0; font-size: 0.95rem; line-height: 1.45; }
+  li .nom { font-size: 1rem; font-weight: 700; }
+  li i { display: inline-block; margin: 0.15rem 0.4rem 0.15rem 0; padding: 0 0.5rem; font-size: 0.85rem; font-style: normal; font-weight: 700; text-align: center; }
+  .autre { box-shadow: inset 0 0 0 2px var(--marine); }
+  li .etat { font-weight: 600; color: var(--orange-texte); }
+  .annulee .nom { text-decoration: line-through; }
 
   .installer { background: var(--gris); }
   dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem 2rem; max-width: 42rem; margin: 1rem 0; }

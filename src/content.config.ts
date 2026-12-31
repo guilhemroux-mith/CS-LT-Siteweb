@@ -3,7 +3,7 @@ import { z } from 'astro/zod';
 import { file, glob } from 'astro/loaders';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import { groupes, joursEntre } from './planning';
+import { categories, groupes, joursEntre } from './planning';
 
 // Ce fichier contrôle les contenus. Une erreur arrête la construction du site :
 // la version en ligne reste alors inchangée.
@@ -166,7 +166,7 @@ const planning = defineCollection({
 
 const competitions = defineCollection({
   loader: file('src/data/competitions.yaml', {
-    parser: (t) => Object.fromEntries((parse(t) ?? []).map((c: object, i: number) => [`course-${i + 1}`, c])),
+    parser: (t) => Object.fromEntries((parse(t) ?? []).map((c: object, i: number) => [`fiche-${i + 1}`, c])),
   }),
   schema: z
     .strictObject({
@@ -175,9 +175,15 @@ const competitions = defineCollection({
       date_fin: facultatif(jour('date_fin')),
       lieu: facultatif(z.string()),
       discipline: facultatif(z.string()),
-      groupes: z.array(groupe).min(1, { error: '« groupes » doit contenir au moins un groupe.' }),
+      categories: z
+        .array(z.enum(categories, { error: `Catégorie inconnue. Catégories possibles : ${categories.join(', ')}.` }))
+        .min(1, { error: '« categories » doit contenir au moins une catégorie.' }),
+      genre: facultatif(z.enum(['filles', 'garcons'], { error: '« genre » doit être filles ou garcons.' })),
+      type: z.enum(['course', 'stage', 'pause', 'autre'], { error: '« type » doit être course, stage, pause ou autre.' }).default('course'),
+      detail: facultatif(z.string()),
       lien: facultatif(lien),
-      annulee: ouiNon('annulee'),
+      a_confirmer: ouiNon('a_confirmer').default(false),
+      annulee: ouiNon('annulee').default(false),
     })
     .refine((c) => !c.date_fin || c.date_fin >= c.date_debut, {
       error: '« date_fin » est avant « date_debut ».',
