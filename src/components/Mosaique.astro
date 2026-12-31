@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import grande from '../assets/photos/competition/course-1.jpg';
+import a from '../assets/photos/competition/course-2.jpg';
+import b from '../assets/photos/competition/course-3.jpg';
+import c from '../assets/photos/competition/course-4.jpg';
+
+const alt = 'Slalom au stade de La Tania, un concurrent casqué passe un piquet';
+const petites = [a, b, c];
+---
+<section aria-label="Le club en compétition">
+  <div class="mosaique">
+    <Image src={grande} {alt} widths={[540, 1080]} sizes="(max-width: 48rem) 100vw, 70vw" />
+    {petites.map((p) => <Image src={p} alt="" widths={[360, 720]} sizes="(max-width: 48rem) 100vw, 24vw" />)}
+  </div>
+  <p>Photos : Emile Dintzer</p>
+</section>
+
+<style>
+  section { padding: 0 var(--marge) clamp(2.5rem, 6vw, 4rem); background: var(--marine); color: var(--blanc); }
+  /* Photos au format 3:2, jamais recadrées : la signature du photographe reste visible. */
+  .mosaique { --e: 0.6rem; display: grid; align-items: start; grid-template-columns: minmax(0, 3.05fr) minmax(0, 1fr); grid-template-rows: repeat(3, auto); gap: var(--e); max-width: 84rem; }
+  .mosaique :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; }
+  .mosaique :global(img:first-child) { grid-row: 1 / 4; }
+  p { margin: 0.6rem 0 0; font-size: 0.85rem; }
+  @media (max-width: 48rem) {
+    .mosaique { grid-template-columns: 1fr; grid-template-rows: none; }
+    .mosaique :global(img:first-child) { grid-row: auto; }
+  }
+</style>

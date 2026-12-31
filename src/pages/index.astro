@@ -5,6 +5,7 @@ import Page from '../layouts/Page.astro';
 import Ours from '../assets/logo/ours.svg';
 import Partenaires from '../components/Partenaires.astro';
 import Evenements from '../components/Evenements.astro';
+import Mosaique from '../components/Mosaique.astro';
 import { club, saison } from '../donnees';
 ---
 <Page
@@ -49,6 +50,8 @@ import { club, saison } from '../donnees';
       <p><a class="bouton" href="/rejoindre/">Tests, adhésion, contact</a></p>
     </div>
   </section>
+
+  <Mosaique />
 
   <section class="reseaux">
     <h2>La vie du club, au jour le jour</h2>
