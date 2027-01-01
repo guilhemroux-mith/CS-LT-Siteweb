@@ -30,45 +30,44 @@
 
 # ---------- Janvier 2027 ----------
 
-- nom: "Grand Prix"
-  date_debut: 2027-01-02
-  lieu: "Les Menuires"
+- nom: "Coupe d'Argent"
+  date_debut: 2027-01-08
+  lieu: "Les Saisies"
+  discipline: "Géant"
+  categories: [U16]
+  genre: filles
+  detail: "Report du 3 janvier"
+
+- nom: "Coupe d'Argent"
+  date_debut: 2027-01-08
+  lieu: "Notre-Dame-de-Bellecombe"
   discipline: "Slalom"
-  categories: [U14, U16, U18]
+  categories: [U16]
+  genre: garcons
+  detail: "Report du 3 janvier"
 
 - nom: "Coq de Bronze"
-  date_debut: 2027-01-03
-  lieu: "Courchevel"
+  date_debut: 2027-01-09
+  lieu: "Les Menuires"
   discipline: "Géant"
   categories: [U14]
+  detail: "Report du 3 janvier, prévu à Courchevel"
 
 - nom: "Coupe d'Argent"
-  date_debut: 2027-01-03
-  lieu: "Les Saisies"
-  discipline: "Géant"
-  categories: [U16]
-  genre: filles
-
-- nom: "Coupe d'Argent"
-  date_debut: 2027-01-03
-  lieu: "Notre-Dame-de-Bellecombe"
-  discipline: "Slalom"
-  categories: [U16]
-  genre: garcons
-
-- nom: "Coupe d'Argent"
-  date_debut: 2027-01-04
+  date_debut: 2027-01-09
   lieu: "Notre-Dame-de-Bellecombe"
   discipline: "Slalom"
   categories: [U16]
   genre: filles
+  detail: "Report du 4 janvier"
 
 - nom: "Coupe d'Argent"
-  date_debut: 2027-01-04
+  date_debut: 2027-01-09
   lieu: "Les Saisies"
   discipline: "Géant"
   categories: [U16]
   genre: garcons
+  detail: "Report du 4 janvier"
 
 - nom: "Coq de Bronze"
   date_debut: 2027-01-10
@@ -284,6 +283,13 @@
   lieu: "Val Thorens"
   discipline: "Skicross"
   categories: [U14]
+
+- nom: "Grand Prix"
+  date_debut: 2027-02-22
+  lieu: "Les Menuires"
+  discipline: "Slalom"
+  categories: [U14, U16, U18, U21]
+  detail: "Report du 2 janvier. De U14 à Master"
 
 - nom: "Coq de Bronze district"
   date_debut: 2027-02-23

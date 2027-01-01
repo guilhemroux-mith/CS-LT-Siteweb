@@ -13,18 +13,18 @@
 - titre: Vacances de Noël
   debut: 2026-12-19
   fin: 2027-01-03
-  message:
+  message: "Programme des 2 et 3 janvier modifié en raison des chutes de neige prévues. Les courses de ce week-end sont reportées."
   groupes:
     #              S19 D20 L21 M22 M23 J24 V25 S26 D27 L28 M29 M30 J31 V1  S2  D3
     U18/U21:
-      matin:      "S   S   R   S   S   S   R   S   R   S   R   S   R   R   C   R"
-      apres_midi: "R   S   R   R   S   S   R   S   R   S   R   S   R   R   C   R"
+      matin:      "S   S   R   S   S   S   R   S   R   S   R   S   R   R   S   S"
+      apres_midi: "R   S   R   R   S   S   R   S   R   S   R   S   R   R   S   R"
     U16:
-      matin:      "S   S   R   S   S   S   R   S   R   S   R   C   R   R   C   C/R"
-      apres_midi: "R   S   R   R   S   S   R   S   R   S   R   C   R   R   C   C/R"
+      matin:      "S   S   R   S   S   S   R   S   R   S   R   C   R   R   S   S"
+      apres_midi: "R   S   R   R   S   S   R   S   R   S   R   C   R   R   S   R"
     U14:
-      matin:      "S   S   S   S   R   S   R   S   R   S   R   S   R   R   C   C"
-      apres_midi: "R   S   S   R   R   S   R   S   R   S   R   S   R   R   C   C"
+      matin:      "S   S   S   S   R   S   R   S   R   S   R   S   R   R   S   R"
+      apres_midi: "R   S   S   R   R   S   R   S   R   S   R   S   R   R   S   S"
     U12:
       matin:      "R   R   S   S   S   S   R   R   S   R   S   R   S   R   S   R"
       apres_midi: "S   R   S   R   S   S   R   R   S   R   S   R   S   R   R   S"
