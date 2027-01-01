@@ -54,3 +54,35 @@
   url: https://www.leboucblanc.fr/
   ordre: 4
   actif: oui
+
+- id: mairie-courchevel
+  nom: Mairie de Courchevel
+  niveau: institutionnel
+  logo: mairie-courchevel.png
+  url: https://www.mairie-courchevel.com/
+  ordre: 1
+  actif: oui
+
+- id: mairie-bozel
+  nom: Mairie de Bozel
+  niveau: institutionnel
+  logo: mairie-bozel.png
+  url: https://www.mairiedebozel.fr/
+  ordre: 2
+  actif: oui
+
+- id: comite-ski-savoie
+  nom: Comité de Ski de Savoie
+  niveau: institutionnel
+  logo: comite-ski-savoie.png
+  url: https://www.comiteskisavoie.fr/
+  ordre: 3
+  actif: oui
+
+- id: carre-neige
+  nom: Carré Neige
+  niveau: institutionnel
+  logo: carre-neige.png
+  url: https://carreneige.com/
+  ordre: 4
+  actif: oui
